@@ -43,6 +43,30 @@ export const dataProjects: (Entry & { summary: L })[] = [
       zh: '带领 6 人 Databricks 和 PySpark 项目，完成基因组数据预处理、特征工程和模型比较。',
     },
   },
+  {
+    title: { en: 'Dengue Fever Forecasting in Tropical Cities', zh: '热带城市登革热预测' },
+    when: { en: 'Spring 2024', zh: '2024年春季' },
+    summary: {
+      en: 'Analyzed time-series data and engineered features to compare LSTM and XGBoost for dengue fever forecasting.',
+      zh: '分析时间序列数据并进行特征工程，比较 LSTM 和 XGBoost 在登革热预测中的表现。',
+    },
+  },
+  {
+    title: { en: 'Prediction Using Film Ratings and Train Data', zh: '基于电影评分与列车数据的预测' },
+    when: { en: 'Spring 2024', zh: '2024年春季' },
+    summary: {
+      en: 'Cleaned data and extracted features for team machine learning prediction tasks using film-rating and train datasets.',
+      zh: '在团队的机器学习预测任务中，负责清理电影评分和列车数据并提取特征。',
+    },
+  },
+  {
+    title: { en: 'Predicting Breast Cancer Outcomes with XGBoost', zh: '使用 XGBoost 预测乳腺癌结局' },
+    when: { en: 'Autumn 2023', zh: '2023年秋季' },
+    summary: {
+      en: 'Led a five-person team that compared models on clinical data and selected and implemented XGBoost to predict breast cancer outcomes.',
+      zh: '带领五人团队使用临床数据比较多种模型，选用并实现 XGBoost 来预测乳腺癌结局。',
+    },
+  },
 ];
 
 export interface SkillRow { label: L; items: L }
