@@ -5,7 +5,7 @@ import Arrow from '../../components/Arrow.astro';
 import Shot from '../../components/Shot.astro';
 import { href, langPaths, type Lang } from '../../data/i18n';
 import { projects } from '../../data/projects';
-import { dataProjects, homeSkills, person } from '../../data/profile';
+import { certification, dataProjects, education, homeSkills, person, work } from '../../data/profile';
 
 export const getStaticPaths = langPaths;
 interface Props { lang: Lang }
@@ -30,6 +30,7 @@ const t = {
   selected: { en: 'Selected projects', zh: '精选项目' },
   data: { en: 'Data science projects', zh: '数据科学项目' },
   exp: { en: 'Experience', zh: '经历' },
+  edu: { en: 'Education', zh: '学历与证书' },
   devSkills: { en: 'What I build with', zh: '开发技能' },
   contact: { en: 'Contact', zh: '联系方式' },
   contactText: {
@@ -97,11 +98,19 @@ const t = {
   </Section>
 
   <Section id="experience" kicker="EXPERIENCE" title={t.exp[lang]}>
-    <p>{person.company[lang]}</p>
+    <ul class="rows">
+      {work.map((w) => <li><strong>{w.title[lang]}</strong><span>{w.org?.[lang]}</span><span class="when">{w.when[lang]}</span></li>)}
+    </ul>
+    <h3 class="h3">{t.edu[lang]}</h3>
+    <ul class="rows">
+      {education.map((e) => <li><strong>{e.title[lang]}</strong><span>{e.org?.[lang]}</span><span class="when">{e.when[lang]}</span></li>)}
+      <li><strong>{certification[lang]}</strong></li>
+    </ul>
   </Section>
 
   <Section id="contact" kicker="CONTACT" title={t.contact[lang]}>
     <p class="lead">{t.contactText[lang]}</p>
+    <p class="lead">{person.location[lang]}</p>
     <ul class="contact">
       <li><span>Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
       <li><span>LinkedIn</span><a href={person.linkedin.url}>{person.linkedin.label}</a></li>

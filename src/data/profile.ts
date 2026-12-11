@@ -2,6 +2,7 @@ import type { L } from './i18n';
 
 export interface Entry {
   title: L;
+  org?: L;
   when: L;
 }
 
@@ -9,11 +10,52 @@ const same = (text: string): L => ({ en: text, zh: text });
 
 export const person = {
   name: 'Weiyi Sun',
-  company: { en: 'Gingko Tree Investment Ltd', zh: '华欧投资有限公司' },
+  location: { en: 'London, UK', zh: '英国伦敦' },
   email: 'leeuwenhook.sun@gmail.com',
   linkedin: { url: 'https://www.linkedin.com/in/weiyi-sun-bb4645293/', label: 'linkedin.com/in/weiyi-sun-bb4645293' },
   github: { url: 'https://github.com/Leeuwenhook', label: 'github.com/Leeuwenhook' },
 } as const;
+
+export const education: Entry[] = [
+  {
+    title: { en: 'MSc Data Science (with Distinction)', zh: '数据科学理学硕士（Distinction）' },
+    org: { en: 'University of Nottingham', zh: '英国诺丁汉大学' },
+    when: { en: 'Sep 2023 - Sep 2024', zh: '2023年9月 - 2024年9月' },
+  },
+  {
+    title: { en: 'BEng in Electronics and Information Technology', zh: '电子与信息技术工程学学士' },
+    org: { en: 'Beijing Forestry University (211)', zh: '北京林业大学（211）' },
+    when: { en: 'Sep 2016 - Jun 2020', zh: '2016年9月 - 2020年6月' },
+  },
+];
+
+export const certification: L = {
+  en: 'Microsoft Certified: Power BI Data Analyst Associate (PL-300)',
+  zh: 'Microsoft Certified: Power BI Data Analyst Associate（PL-300）',
+};
+
+export const work: Entry[] = [
+  {
+    title: { en: 'Cyber Security Analyst', zh: '网络安全分析师' },
+    org: { en: 'Gingko Tree Investment Ltd', zh: '华欧投资有限公司' },
+    when: { en: 'Apr 2026 - Present', zh: '2026年4月 - 至今' },
+  },
+  {
+    title: { en: 'Quality Assurance Engineer', zh: '质量保证工程师' },
+    org: same('ORI.AI LTD'),
+    when: { en: 'Sep 2025 - Dec 2025', zh: '2025年9月 - 2025年12月' },
+  },
+  {
+    title: { en: 'IT Support Technician Intern', zh: 'IT 支持技术实习生' },
+    org: same('LGS communication'),
+    when: { en: 'Jul 2025 - Sep 2025', zh: '2025年7月 - 2025年9月' },
+  },
+  {
+    title: { en: 'Bank Teller', zh: '银行柜员' },
+    org: { en: 'China Construction Bank', zh: '中国建设银行' },
+    when: { en: 'Jan 2021 - Jul 2022', zh: '2021年1月 - 2022年7月' },
+  },
+];
 
 export const dataProjects: (Entry & { summary: L })[] = [
   {
