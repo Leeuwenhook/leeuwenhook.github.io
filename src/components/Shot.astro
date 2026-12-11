@@ -1,0 +1,39 @@
+---
+// 项目配图。card 用在首页卡片（装饰性），full 用在详情页（带说明文字）。
+import type { Lang } from '../data/i18n';
+import type { Project } from '../data/projects';
+import ClientMock from './ClientMock.astro';
+interface Props { project: Project; lang: Lang; full?: boolean }
+const { project, lang, full = false } = Astro.props;
+const originals = [
+  { src: '/img/great-wave.webp', w: 760, h: 525, t: { en: 'The Great Wave off Kanagawa, Hokusai', zh: '葛饰北斋《神奈川冲浪里》' } },
+  { src: '/img/girl-with-a-pearl-earring.webp', w: 760, h: 899, t: { en: 'Girl with a Pearl Earring, Vermeer', zh: '维米尔《戴珍珠耳环的少女》' } },
+  { src: '/img/starry-night.webp', w: 760, h: 600, t: { en: 'The Starry Night, Van Gogh', zh: '梵高《星月夜》' } },
+];
+const cap = {
+  tennis: { en: 'The public home page, December 2026.', zh: '网站首页，2026年12月。' },
+  art: {
+    en: 'Three of the nine originals. All are public domain; images from Wikimedia Commons and The Met.',
+    zh: '九幅原作中的三幅，均属公有领域，图片来自 Wikimedia Commons 和大都会艺术博物馆。',
+  },
+  client: { en: 'A neutral redrawing of the two halves of the system, not a screenshot.', zh: '重新画的中性示意图，表示系统的两个部分，不是截图。' },
+};
+const tennisAlt = {
+  en: 'Tennis Match home page with the headline “Good tennis is better together” on a dark green court',
+  zh: 'Tennis Match 首页，深绿色球场背景上写着“一起打球，会更开心”',
+};
+---
+{full ? (
+  <figure class="figure">
+    {project.card === 'tennis' && <img src={`/img/tennis-match-${lang}.webp`} srcset={`/img/tennis-match-${lang}-760.webp 760w, /img/tennis-match-${lang}.webp 1440w`} sizes="(max-width: 1040px) 92vw, 976px" width="1440" height="770" alt={tennisAlt[lang]} />}
+    {project.card === 'art' && <div class="wall">{originals.map((o) => <img src={o.src} width={o.w} height={o.h} alt={o.t[lang]} />)}</div>}
+    {project.card === 'client' && <ClientMock lang={lang} />}
+    <figcaption>{cap[project.card][lang]}</figcaption>
+  </figure>
+) : (
+  <div class="shot">
+    {project.card === 'tennis' && <img class="pos-left" src={`/img/tennis-match-${lang}-760.webp`} width="760" height="406" alt="" loading="lazy" />}
+    {project.card === 'art' && <img src="/img/great-wave.webp" width="760" height="525" alt="" loading="lazy" />}
+    {project.card === 'client' && <ClientMock lang={lang} decorative />}
+  </div>
+)}

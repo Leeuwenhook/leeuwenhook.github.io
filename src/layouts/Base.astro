@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { HTML_LANG, OG_LOCALE, href, ui, type Lang } from '../data/i18n';
+import { person } from '../data/profile';
+import { HUB_URL } from '../site.config.mjs';
+
+interface Props {
+  lang: Lang;
+  /** 不带语言前缀的路径，如 /work/tennis-match/ */
+  path: string;
+  title: string;
+  description: string;
+  type?: 'website' | 'article' | 'profile';
+}
+const { lang, path, title, description, type = 'website' } = Astro.props;
+const other: Lang = lang === 'en' ? 'zh' : 'en';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const home = href(lang, '/');
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(href(lang, path))} />
+    <link rel="alternate" hreflang="en" href={abs(path)} />
+    <link rel="alternate" hreflang="zh-Hans" href={abs(href('zh', path))} />
+    <link rel="alternate" hreflang="x-default" href={abs(path)} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(href(lang, path))} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[other]} />
+    <meta property="og:image" content={abs(`/og-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={person.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip[lang]}</a>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href={home} aria-label={`~/hook: ${person.name}`}>~/hook<b>$</b>_</a>
+        <nav aria-label={ui.nav[lang]}>
+          <a href={`${home}#work`}>{ui.work[lang]}</a>
+          <a href={`${home}#skills`}>{ui.skills[lang]}</a>
+          <a href={`${home}#experience`}>{ui.experience[lang]}</a>
+          <a href={`${home}#contact`}>{ui.contact[lang]}</a>
+          <a class="lang" href={href(other, path)} hreflang={other === 'zh' ? 'zh-Hans' : 'en'} lang={HTML_LANG[other]}>{other === 'zh' ? '中文' : 'EN'}</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <footer class="foot">
+        <span>© 2026 {person.name}</span>
+        <span class="foot-links">
+          <a href={person.github.url}>GitHub</a>
+          <a href={person.linkedin.url}>LinkedIn</a>
+          <a href={`mailto:${person.email}`}>Email</a>
+        </span>
+        {HUB_URL && <a href={HUB_URL}>{ui.hub[lang]} ↗</a>}
+      </footer>
+    </div>
+  </body>
+</html>

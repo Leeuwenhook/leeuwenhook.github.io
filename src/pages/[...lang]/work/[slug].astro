@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Arrow from '../../../components/Arrow.astro';
+import Shot from '../../../components/Shot.astro';
+import { LANGS, href, ui, type Lang } from '../../../data/i18n';
+import { projects, type Project } from '../../../data/projects';
+
+export const getStaticPaths = () =>
+  LANGS.flatMap((lang) =>
+    projects.map((project, i) => ({
+      params: { lang: lang === 'en' ? undefined : lang, slug: project.slug },
+      props: { lang, project, index: i },
+    })),
+  );
+interface Props { lang: Lang; project: Project; index: number }
+const { lang, project: p, index } = Astro.props;
+const next = projects[(index + 1) % projects.length]!;
+---
+<Base lang={lang} path={`/work/${p.slug}/`} title={`${p.title[lang]} | Weiyi Sun`} description={p.summary[lang]} type="article">
+  <article class="case">
+    <header class="case-head">
+      <p class="sec">// {lang === 'en' ? `CASE STUDY 0${index + 1}` : `${ui.caseStudy.zh} 0${index + 1}`}</p>
+      <h1>{p.title[lang]}</h1>
+      <p class="lead">{p.summary[lang]}</p>
+      <dl class="facts">
+        <div><dt>{ui.role[lang]}</dt><dd>{p.role[lang]}</dd></div>
+        <div><dt>{ui.period[lang]}</dt><dd>{p.period[lang]}</dd></div>
+        <div><dt>{ui.status[lang]}</dt><dd>{p.status[lang]}</dd></div>
+        <div>
+          <dt>{ui.links[lang]}</dt>
+          <dd>{p.links.length ? p.links.map((l) => <a href={l.url}>{l.label[lang]} <Arrow /></a>) : p.noLinks?.[lang]}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <Shot project={p} lang={lang} full />
+
+    <section class="prose">
+      <h2>{ui.problem[lang]}</h2>
+      {p.problem.map((x) => <p>{x[lang]}</p>)}
+    </section>
+    <section class="prose">
+      <h2>{ui.did[lang]}</h2>
+      <ul>{p.did.map((x) => <li>{x[lang]}</li>)}</ul>
+    </section>
+    <section class="prose wide">
+      <h2>{ui.architecture[lang]}</h2>
+      <ol class="arch">
+        {p.arch.map((row) => (
+          <li>
+            <div class="arch-row">
+              <p class="arch-label">{row.label[lang]}</p>
+              <ul class="arch-nodes">{row.nodes.map((n) => <li><strong>{n.name[lang]}</strong><span>{n.note[lang]}</span></li>)}</ul>
+            </div>
+            {row.link && <p class="arch-link"><Arrow dir="down" /> {row.link[lang]}</p>}
+          </li>
+        ))}
+      </ol>
+      <ul class="tags" aria-label={ui.stack[lang]}>{p.stack.map((s) => <li>{s}</li>)}</ul>
+    </section>
+    <section class="prose wide">
+      <h2>{ui.decisions[lang]}</h2>
+      <dl class="decisions">{p.decisions.map((d) => <div><dt>{d.title[lang]}</dt><dd>{d.body[lang]}</dd></div>)}</dl>
+    </section>
+    <section class="prose">
+      <h2>{ui.now[lang]}</h2>
+      {p.now.map((x) => <p>{x[lang]}</p>)}
+    </section>
+    <nav class="next" aria-label={ui.next[lang]}>
+      <a href={href(lang, `/work/${next.slug}/`)}><span>{ui.next[lang]}</span><strong>{next.title[lang]} <Arrow dir="right" /></strong></a>
+    </nav>
+  </article>
+</Base>

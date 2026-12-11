@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Arrow from '../../components/Arrow.astro';
+import Shot from '../../components/Shot.astro';
+import { href, langPaths, type Lang } from '../../data/i18n';
+import { projects } from '../../data/projects';
+import { dataProjects, homeSkills, person } from '../../data/profile';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Weiyi Sun: Developer portfolio', zh: 'Weiyi Sun：独立开发者作品集' },
+  desc: {
+    en: 'Weiyi Sun builds products from idea to live site: a tennis booking platform, an open-source art gallery and a client franchise site.',
+    zh: 'Weiyi Sun 独立把产品从想法做到上线：网球约球平台、开源名画二创美术馆和一个客户招商网站。',
+  },
+  intro1: {
+    en: 'I’m Weiyi Sun, an independent developer. I take my own products from idea to live site: product design, code, deployment and running them afterwards. Below are three of them: a tennis booking platform that is live in London, an open-source art gallery, and a franchise site for a client.',
+    zh: '我是 Weiyi Sun，一名独立开发者。我的产品从想法、设计、写代码、部署到上线后的运营，都自己完成。下面是三个例子：已在伦敦上线的网球约球平台、开源的名画二创美术馆，以及给客户做的招商网站。',
+  },
+  intro2: {
+    en: 'I build with AI coding tools. They write much of the code; I decide what to build, make the trade-offs and test the result.',
+    zh: '我借助 AI 编程工具开发：很多代码由它们来写，做什么、怎么取舍、最后能不能用，由我来定和检查。',
+  },
+  viewWork: { en: 'View projects', zh: '查看项目' },
+  getInTouch: { en: 'Get in touch', zh: '联系我' },
+  term: { en: 'Terminal-style summary', zh: '终端风格的简介' },
+  selected: { en: 'Selected projects', zh: '精选项目' },
+  data: { en: 'Data science projects', zh: '数据科学项目' },
+  exp: { en: 'Experience', zh: '经历' },
+  devSkills: { en: 'What I build with', zh: '开发技能' },
+  contact: { en: 'Contact', zh: '联系方式' },
+  contactText: {
+    en: 'Email is the best way to reach me.',
+    zh: '发邮件最容易找到我。',
+  },
+};
+---
+<Base lang={lang} path="/" title={t.title[lang]} description={t.desc[lang]} type="profile">
+  <div class="intro">
+    <div>
+      {lang === 'en'
+        ? <h1>I build products, from idea to <span>live site</span>.</h1>
+        : <h1>从一个想法，<br />到<span>上线的产品</span>。</h1>}
+      <p>{t.intro1[lang]}</p>
+      <p>{t.intro2[lang]}</p>
+      <div class="btns">
+        <a class="btn pri" href="#work">{t.viewWork[lang]}</a>
+        <a class="btn" href="#contact">{t.getInTouch[lang]}</a>
+      </div>
+    </div>
+    <div class="term" role="group" aria-label={t.term[lang]} lang="en">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p><span class="g">hook</span>:<span class="b">~</span>$ whoami</p>
+      <p>Weiyi Sun, developer</p>
+      <p><span class="g">hook</span>:<span class="b">~</span>$ cat stack.txt</p>
+      <p><span class="y">web</span> TypeScript React Astro Node</p>
+      <p><span class="y">app</span> React Native Expo</p>
+      <p><span class="y">data</span> PostgreSQL SQLite Python</p>
+      <p><span class="g">hook</span>:<span class="b">~</span>$ ls work/</p>
+      {projects.map((p) => <p><a href={href(lang, `/work/${p.slug}/`)}>{p.slug}/</a></p>)}
+      <p aria-hidden="true"><span class="g">hook</span>:<span class="b">~</span>$ <span class="cursor"></span></p>
+    </div>
+  </div>
+
+  <Section id="work" kicker="SELECTED WORK" title={t.selected[lang]}>
+    <div class="proj">
+      {projects.map((p) => (
+        <article class="pc">
+          <Shot project={p} lang={lang} />
+          <div class="body">
+            <h3><a href={href(lang, `/work/${p.slug}/`)}>{p.title[lang]}</a> <Arrow /></h3>
+            <p class="state">{p.status[lang]}</p>
+            <p>{p.summary[lang]}</p>
+            <ul class="tags">{p.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <h3 class="h3">{t.data[lang]}</h3>
+    <ul class="mini">
+      {dataProjects.map((p) => (
+        <li>
+          <div class="mini-head"><strong>{p.title[lang]}</strong><span class="when">{p.when[lang]}</span></div>
+          <p>{p.summary[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="skills" kicker="SKILLS" title={t.devSkills[lang]}>
+    <dl class="skills">
+      {homeSkills.map((s) => <div><dt>{s.label[lang]}</dt><dd>{s.items[lang]}</dd></div>)}
+    </dl>
+  </Section>
+
+  <Section id="experience" kicker="EXPERIENCE" title={t.exp[lang]}>
+    <p>{person.company[lang]}</p>
+  </Section>
+
+  <Section id="contact" kicker="CONTACT" title={t.contact[lang]}>
+    <p class="lead">{t.contactText[lang]}</p>
+    <ul class="contact">
+      <li><span>Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
+      <li><span>LinkedIn</span><a href={person.linkedin.url}>{person.linkedin.label}</a></li>
+      <li><span>GitHub</span><a href={person.github.url}>{person.github.label}</a></li>
+    </ul>
+  </Section>
+</Base>

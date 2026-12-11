@@ -1,0 +1,39 @@
+---
+// 客户项目的中性界面示意：左边是对外网站的申请表，右边是后台列表。全部重画，不含原站素材。
+import type { Lang } from '../data/i18n';
+interface Props { lang: Lang; decorative?: boolean }
+const { lang, decorative = false } = Astro.props;
+const t = {
+  alt: { en: 'Diagram: an application form on the left, a back-office list on the right', zh: '示意图：左侧是申请表，右侧是后台的申请列表' },
+  form: { en: 'Application', zh: '提交申请' },
+  step: { en: 'Step 2 of 3', zh: '第 2 步，共 3 步' },
+  next: { en: 'Continue', zh: '下一步' },
+  list: { en: 'Applications', zh: '申请列表' },
+  s: { en: ['New', 'Contacted', 'New', 'Closed'], zh: ['新申请', '已联系', '新申请', '已结束'] },
+};
+const tone = ['#15803d', '#0369a1', '#15803d', '#52525b'];
+---
+<svg class="mock" viewBox="0 0 720 385" role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : t.alt[lang]} aria-hidden={decorative ? 'true' : undefined} preserveAspectRatio="xMidYMid slice">
+  <rect width="720" height="385" fill="#e7ecea" />
+  <g>
+    <rect x="48" y="44" width="270" height="297" rx="12" fill="#fff" stroke="#cfd6d3" />
+    <text x="72" y="84" font-size="19" font-weight="700" fill="#18181b">{t.form[lang]}</text>
+    <text x="72" y="108" font-size="13" fill="#52525b">{t.step[lang]}</text>
+    <rect x="72" y="124" width="68" height="5" rx="2.5" fill="#15803d" /><rect x="148" y="124" width="68" height="5" rx="2.5" fill="#15803d" /><rect x="224" y="124" width="68" height="5" rx="2.5" fill="#d4d4d8" />
+    {[150, 194, 238].map((y, i) => (<g><rect x="72" y={y} width="220" height="32" rx="7" fill="#fafafa" stroke="#d4d4d8" /><rect x="84" y={y + 13} width={[110, 76, 136][i]} height="6" rx="3" fill="#c3c3c9" /></g>))}
+    <rect x="72" y="286" width="104" height="34" rx="8" fill="#18181b" /><text x="124" y="308" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">{t.next[lang]}</text>
+  </g>
+  <path d="M328 192h44m-9-8 9 8-9 8" fill="none" stroke="#52525b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <g>
+    <rect x="384" y="44" width="288" height="297" rx="12" fill="#fff" stroke="#cfd6d3" />
+    <text x="408" y="84" font-size="19" font-weight="700" fill="#18181b">{t.list[lang]}</text>
+    <rect x="408" y="102" width="240" height="28" rx="7" fill="#f4f4f5" /><circle cx="423" cy="116" r="4.5" fill="none" stroke="#71717a" stroke-width="1.5" /><path d="m426.500 119.500 4 4" stroke="#71717a" stroke-width="1.5" stroke-linecap="round" />
+    {t.s[lang].map((s, i) => (
+      <g>
+        <path d={`M408 ${188 + i * 48}h240`} stroke="#e4e4e7" />
+        <rect x="408" y={156 + i * 48} width={[96, 72, 110, 84][i]} height="7" rx="3.500" fill="#a1a1aa" /><rect x="408" y={170 + i * 48} width={[60, 88, 52, 70][i]} height="5" rx="2.500" fill="#d4d4d8" />
+        <text x="648" y={170 + i * 48} font-size="13" font-weight="600" fill={tone[i]} text-anchor="end">{s}</text>
+      </g>
+    ))}
+  </g>
+</svg>

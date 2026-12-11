@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leeuwenhook.github.io/sitemap-index.xml
