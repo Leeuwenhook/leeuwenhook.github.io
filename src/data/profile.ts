@@ -1,3 +1,5 @@
+// 首页的联系方式、学历、经历和技能。公司、职位、日期和学位照简历原文。
+// 完整简历不上网站：各段工作的细节、电话和住址都不要放进这个文件。
 import type { L } from './i18n';
 
 export interface Entry {
@@ -10,7 +12,9 @@ const same = (text: string): L => ({ en: text, zh: text });
 
 export const person = {
   name: 'Weiyi Sun',
+  alias: 'Hook',
   location: { en: 'London, UK', zh: '英国伦敦' },
+  rightToWork: { en: 'Right to work in UK', zh: '拥有英国工作权' },
   email: 'leeuwenhook.sun@gmail.com',
   linkedin: { url: 'https://www.linkedin.com/in/weiyi-sun-bb4645293/', label: 'linkedin.com/in/weiyi-sun-bb4645293' },
   github: { url: 'https://github.com/Leeuwenhook', label: 'github.com/Leeuwenhook' },
@@ -68,6 +72,7 @@ export const dataProjects: (Entry & { summary: L })[] = [
   },
   {
     title: { en: 'Predicting Chaotic Systems using Reservoir Computing', zh: '使用储备池计算预测混沌系统' },
+    org: { en: 'MSc Dissertation', zh: '硕士毕业论文' },
     when: { en: 'Summer 2024', zh: '2024年夏季' },
     summary: {
       en: 'Built Python forecasting experiments using Reservoir Computing and LSTM models, comparing stability on nonlinear time-series tasks.',
@@ -79,6 +84,7 @@ export const dataProjects: (Entry & { summary: L })[] = [
       en: "Big Data Approach Improves Genetic Predictions of Alzheimer's Dementia",
       zh: '使用大数据方法改进阿尔茨海默病痴呆的遗传预测',
     },
+    org: { en: 'Team Leader', zh: '团队负责人' },
     when: { en: 'Spring 2024', zh: '2024年春季' },
     summary: {
       en: 'Led a 6-person Databricks and PySpark project for genomic-data preprocessing, feature engineering, and model comparison.',
@@ -103,6 +109,7 @@ export const dataProjects: (Entry & { summary: L })[] = [
   },
   {
     title: { en: 'Predicting Breast Cancer Outcomes with XGBoost', zh: '使用 XGBoost 预测乳腺癌结局' },
+    org: { en: 'Team Leader', zh: '团队负责人' },
     when: { en: 'Autumn 2023', zh: '2023年秋季' },
     summary: {
       en: 'Led a five-person team that compared models on clinical data and selected and implemented XGBoost to predict breast cancer outcomes.',

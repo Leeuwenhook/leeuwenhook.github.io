@@ -11,18 +11,18 @@ export const getStaticPaths = langPaths;
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
-  title: { en: 'Weiyi Sun: Developer portfolio', zh: 'Weiyi Sun：独立开发者作品集' },
+  title: { en: 'Weiyi Sun: developer in London', zh: 'Weiyi Sun：伦敦的独立开发者' },
   desc: {
-    en: 'Weiyi Sun builds products from idea to live site: a tennis booking platform, an open-source art gallery and a client franchise site.',
-    zh: 'Weiyi Sun 独立把产品从想法做到上线：网球约球平台、开源名画二创美术馆和一个客户招商网站。',
+    en: 'Weiyi Sun (Hook), a developer in London who builds products from idea to live site: a tennis booking platform, an open-source art gallery and a client franchise site.',
+    zh: 'Weiyi Sun（Hook），在伦敦做开发，独立把产品从想法做到上线：网球约球平台、开源名画二创美术馆和一个客户招商网站。',
   },
   intro1: {
-    en: 'I’m Weiyi Sun, an independent developer. I take my own products from idea to live site: product design, code, deployment and running them afterwards. Below are three of them: a tennis booking platform that is live in London, an open-source art gallery, and a franchise site for a client.',
-    zh: '我是 Weiyi Sun，一名独立开发者。我的产品从想法、设计、写代码、部署到上线后的运营，都自己完成。下面是三个例子：已在伦敦上线的网球约球平台、开源的名画二创美术馆，以及给客户做的招商网站。',
+    en: 'I’m Weiyi Sun, or Hook, a developer in London. I take my own products from idea to live site: product design, code, deployment and running them afterwards. Below are three of them: a tennis booking platform that is live in London, an open-source art gallery, and a franchise site for a client.',
+    zh: '我是 Weiyi Sun，也叫 Hook，在伦敦做开发。我的产品从想法、设计、写代码、部署到上线后的运营，都自己完成。下面是三个例子：已在伦敦上线的网球约球平台、开源的名画二创美术馆，以及给客户做的招商网站。',
   },
   intro2: {
-    en: 'I build with AI coding tools. They write much of the code; I decide what to build, make the trade-offs and test the result.',
-    zh: '我借助 AI 编程工具开发：很多代码由它们来写，做什么、怎么取舍、最后能不能用，由我来定和检查。',
+    en: 'I build with AI coding tools. They write much of the code; I decide what to build, make the trade-offs and test the result. I also have an MSc in Data Science.',
+    zh: '我借助 AI 编程工具开发：很多代码由它们来写，做什么、怎么取舍、最后能不能用，由我来定和检查。另外，我有数据科学硕士学位。',
   },
   viewWork: { en: 'View projects', zh: '查看项目' },
   getInTouch: { en: 'Get in touch', zh: '联系我' },
@@ -34,8 +34,8 @@ const t = {
   devSkills: { en: 'What I build with', zh: '开发技能' },
   contact: { en: 'Contact', zh: '联系方式' },
   contactText: {
-    en: 'Email is the best way to reach me.',
-    zh: '发邮件最容易找到我。',
+    en: 'Email is the best way to reach me. If you need my full résumé, email me and I’ll send it over.',
+    zh: '发邮件最容易找到我。需要完整简历的话，也请发邮件给我。',
   },
 };
 ---
@@ -54,15 +54,15 @@ const t = {
     </div>
     <div class="term" role="group" aria-label={t.term[lang]} lang="en">
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p><span class="g">hook</span>:<span class="b">~</span>$ whoami</p>
-      <p>Weiyi Sun, developer</p>
-      <p><span class="g">hook</span>:<span class="b">~</span>$ cat stack.txt</p>
+      <p><span class="g">hook@london</span>:<span class="b">~</span>$ whoami</p>
+      <p>Weiyi Sun (Hook), developer</p>
+      <p><span class="g">hook@london</span>:<span class="b">~</span>$ cat stack.txt</p>
       <p><span class="y">web</span> TypeScript React Astro Node</p>
       <p><span class="y">app</span> React Native Expo</p>
       <p><span class="y">data</span> PostgreSQL SQLite Python</p>
-      <p><span class="g">hook</span>:<span class="b">~</span>$ ls work/</p>
+      <p><span class="g">hook@london</span>:<span class="b">~</span>$ ls work/</p>
       {projects.map((p) => <p><a href={href(lang, `/work/${p.slug}/`)}>{p.slug}/</a></p>)}
-      <p aria-hidden="true"><span class="g">hook</span>:<span class="b">~</span>$ <span class="cursor"></span></p>
+      <p aria-hidden="true"><span class="g">hook@london</span>:<span class="b">~</span>$ <span class="cursor"></span></p>
     </div>
   </div>
 
@@ -84,7 +84,7 @@ const t = {
     <ul class="mini">
       {dataProjects.map((p) => (
         <li>
-          <div class="mini-head"><strong>{p.title[lang]}</strong><span class="when">{p.when[lang]}</span></div>
+          <div class="mini-head"><strong>{p.title[lang]}</strong>{p.org && <span>{p.org[lang]}</span>}<span class="when">{p.when[lang]}</span></div>
           <p>{p.summary[lang]}</p>
         </li>
       ))}
@@ -110,7 +110,7 @@ const t = {
 
   <Section id="contact" kicker="CONTACT" title={t.contact[lang]}>
     <p class="lead">{t.contactText[lang]}</p>
-    <p class="lead">{person.location[lang]}</p>
+    <p class="lead">{person.location[lang]} · {person.rightToWork[lang]}</p>
     <ul class="contact">
       <li><span>Email</span><a href={`mailto:${person.email}`}>{person.email}</a></li>
       <li><span>LinkedIn</span><a href={person.linkedin.url}>{person.linkedin.label}</a></li>
