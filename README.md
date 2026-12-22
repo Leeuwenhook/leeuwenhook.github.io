@@ -1,6 +1,6 @@
 # Weiyi Sun’s developer portfolio
 
-The portfolio is available in [English](https://leeuwenhook.github.io/) and [Chinese](https://leeuwenhook.github.io/zh/).
+The portfolio is available in [English](https://leeuwenhook.com/) and [Chinese](https://leeuwenhook.com/zh/).
 
 Use Node.js 24 and pnpm 12.
 

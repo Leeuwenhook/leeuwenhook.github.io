@@ -1,2 +1,2 @@
-export const SITE_URL = 'https://leeuwenhook.github.io';
+export const SITE_URL = 'https://leeuwenhook.com';
 export const HUB_URL = '';
