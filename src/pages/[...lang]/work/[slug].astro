@@ -22,18 +22,26 @@ const next = projects[(index + 1) % projects.length]!;
       <p class="sec">// {lang === 'en' ? `CASE STUDY 0${index + 1}` : `${ui.caseStudy.zh} 0${index + 1}`}</p>
       <h1>{p.title[lang]}</h1>
       <p class="lead">{p.summary[lang]}</p>
-      <dl class="facts">
+      <dl class={p.status ? 'facts' : 'facts no-status'}>
         <div><dt>{ui.role[lang]}</dt><dd>{p.role[lang]}</dd></div>
         <div><dt>{ui.period[lang]}</dt><dd>{p.period[lang]}</dd></div>
-        <div><dt>{ui.status[lang]}</dt><dd>{p.status[lang]}</dd></div>
+        {p.status && <div><dt>{ui.status[lang]}</dt><dd>{p.status[lang]}</dd></div>}
         <div>
           <dt>{ui.links[lang]}</dt>
-          <dd>{p.links.length ? p.links.map((l) => <a href={l.url[lang]}>{l.label[lang]} <Arrow /></a>) : p.noLinks?.[lang]}</dd>
+          <dd>{p.links.map((l) => <a href={l.url[lang]}>{l.label[lang]} <Arrow /></a>)}</dd>
         </div>
       </dl>
     </header>
 
     <Shot project={p} lang={lang} full />
+
+    {p.scope && (
+      <section class="prose">
+        <h2>{p.scope.title[lang]}</h2>
+        <ul>{p.scope.groups.map((g) => <li><strong>{g.label[lang]}{lang === 'zh' ? '：' : ': '}</strong>{g.text[lang]}</li>)}</ul>
+        <p>{p.scope.note[lang]}</p>
+      </section>
+    )}
 
     <section class="prose">
       <h2>{ui.problem[lang]}</h2>
@@ -62,10 +70,12 @@ const next = projects[(index + 1) % projects.length]!;
       <h2>{ui.decisions[lang]}</h2>
       <dl class="decisions">{p.decisions.map((d) => <div><dt>{d.title[lang]}</dt><dd>{d.body[lang]}</dd></div>)}</dl>
     </section>
-    <section class="prose">
-      <h2>{ui.now[lang]}</h2>
-      {p.now.map((x) => <p>{x[lang]}</p>)}
-    </section>
+    {p.now && (
+      <section class="prose">
+        <h2>{ui.now[lang]}</h2>
+        {p.now.map((x) => <p>{x[lang]}</p>)}
+      </section>
+    )}
     <nav class="next" aria-label={ui.next[lang]}>
       <a href={href(lang, `/work/${next.slug}/`)}><span>{ui.next[lang]}</span><strong>{next.title[lang]} <Arrow dir="right" /></strong></a>
     </nav>

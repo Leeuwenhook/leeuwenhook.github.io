@@ -5,7 +5,7 @@ import { SITE_URL } from './src/site.config.mjs';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
-  integrations: [sitemap({ filter: (url) => new URL(url).pathname !== '/404/' && new URL(url).pathname !== '/404.html' })],
+  integrations: [sitemap({ filter: (url) => new URL(url).pathname !== '/404/' && new URL(url).pathname !== '/404.html' && !new URL(url).pathname.startsWith('/demo/') })],
   trailingSlash: 'always',
   // 样式和脚本都输出成独立文件，CSP 不需要 unsafe-inline。
   build: { format: 'directory', inlineStylesheets: 'never' },

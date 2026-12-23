@@ -13,12 +13,12 @@ const { lang } = Astro.props;
 const t = {
   title: { en: 'Weiyi Sun: developer in London', zh: 'Weiyi Sun：伦敦的独立开发者' },
   desc: {
-    en: 'Weiyi Sun (Hook), a developer in London who builds products from idea to live site: a tennis booking platform, an open-source art gallery and a client franchise site.',
-    zh: 'Weiyi Sun（Hook），在伦敦做开发，独立把产品从想法做到上线：网球约球平台、开源名画二创美术馆和一个客户招商网站。',
+    en: 'Weiyi Sun (Hook), a developer in London who builds products from idea to live site, including a tennis booking platform and an open-source art gallery. Also a franchise-site concept for a drinks chain.',
+    zh: 'Weiyi Sun（Hook），在伦敦做开发，独立把产品从想法做到上线，例如网球约球平台和开源名画二创美术馆。另有一份连锁饮品品牌招商网站方案。',
   },
   intro1: {
-    en: 'I’m Weiyi Sun, or Hook, a developer in London. I take my own products from idea to live site: product design, code, deployment and running them afterwards. Below are three of them: a tennis booking platform that is live in London, an open-source art gallery, and a franchise site for a client.',
-    zh: '我是 Weiyi Sun，也叫 Hook，在伦敦做开发。我的产品从想法、设计、写代码、部署到上线后的运营，都自己完成。下面是三个例子：已在伦敦上线的网球约球平台、开源的名画二创美术馆，以及给客户做的招商网站。',
+    en: 'I’m Weiyi Sun, or Hook, a developer in London. I take my own products from idea to live site: product design, code, deployment and running them afterwards. Below are three projects: a tennis booking platform that is live in London, an open-source art gallery, and a franchise-site concept for a drinks chain.',
+    zh: '我是 Weiyi Sun，也叫 Hook，在伦敦做开发。我的产品从想法、设计、写代码、部署到上线后的运营，都自己完成。下面是三个项目：已在伦敦上线的网球约球平台、开源的名画二创美术馆，以及为连锁饮品品牌设计的招商网站方案。',
   },
   intro2: {
     en: 'I build with AI coding tools. They write much of the code; I decide what to build, make the trade-offs and test the result. I also have an MSc in Data Science.',
@@ -73,7 +73,7 @@ const t = {
           <Shot project={p} lang={lang} />
           <div class="body">
             <h3><a href={href(lang, `/work/${p.slug}/`)}>{p.title[lang]}</a> <Arrow /></h3>
-            <p class="state">{p.status[lang]}</p>
+            {p.status && <p class="state">{p.status[lang]}</p>}
             <p>{p.summary[lang]}</p>
             <ul class="tags">{p.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
           </div>

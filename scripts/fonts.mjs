@@ -13,7 +13,7 @@ const files = { 400: '400Regular/NotoSansSC_400Regular.ttf', 700: '700Bold/NotoS
 
 const used = new Set();
 for (const entry of await readdir(join(root, 'src'), { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile() || !/\.(ts|astro)$/.test(entry.name)) continue;
+  if (!entry.isFile() || !/\.(ts|js|astro)$/.test(entry.name)) continue;
   const text = await readFile(join(entry.parentPath, entry.name), 'utf8');
   for (const ch of text) if (/[⺀-鿿豈-﫿＀-￯　-〿]/u.test(ch)) used.add(ch);
 }

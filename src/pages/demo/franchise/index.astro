@@ -1,0 +1,427 @@
+---
+// 招商网站方案的静态示例。品牌、地区、金额、比例和联系方式全部虚构；没有后端，不发任何请求。
+import '@fontsource-variable/inter/wght.css';
+import '../../../demo/base.css';
+import '../../../demo/site.css';
+import Banner from '../../../components/demo/Banner.astro';
+import Logo from '../../../components/demo/Logo.astro';
+import T from '../../../components/demo/T.astro';
+
+const nav = [
+  ['why', 'Why us', '品牌特点'],
+  ['formats', 'Formats', '门店形态'],
+  ['map', 'Regions', '招募地区'],
+  ['calc', 'Calculator', '投资测算'],
+  ['process', 'Steps', '开店流程'],
+  ['faq', 'FAQ', '常见问题'],
+];
+const stats = [
+  { n: 1234, en: 'sample stores', zh: '示例门店数' },
+  { n: 5, en: 'sample countries', zh: '示例国家数' },
+  { n: 9, en: 'sample regions', zh: '示例地区数' },
+  { n: 99, en: 'sample store target', zh: '示例目标门店' },
+];
+const why = [
+  { en: ['Short menu', 'Fewer items means less to stock, less to waste and a quicker start for new staff.'], zh: ['菜单精简', '品项少，备货少、损耗低，新员工上手快。'] },
+  { en: ['Ordering built in', 'Counter, kiosk and phone orders arrive in one queue.'], zh: ['点单一体', '柜台、自助机和手机订单进同一个队列。'] },
+  { en: ['Shared supply', 'Beans, tea and cups come from one ordering list.'], zh: ['统一供货', '咖啡豆、茶叶和杯子在一张订货单里下单。'] },
+  { en: ['A written playbook', 'Opening, closing and cleaning routines are written down step by step.'], zh: ['手册成文', '开店、打烊和清洁流程逐步写清楚。'] },
+  { en: ['Help on the ground', 'A named contact for the site search, the fit-out and the first weeks.'], zh: ['专人跟进', '选址、装修和开业头几周都有固定联系人。'] },
+];
+const formats = [
+  { id: 'full', en: 'Full café', zh: '标准店', textEn: 'Seats, the whole menu and a street-facing sign. Suits town centres.', textZh: '有座位、全菜单和临街招牌，适合城镇中心。', size: '50–80 m²', seats: '10–20', cost: '£100k–£150k', staff: '4–6', whereEn: ['High streets', 'Town centres', 'Retail parks'], whereZh: ['商业街', '城镇中心', '零售园区'] },
+  { id: 'window', en: 'Takeaway window', zh: '外带窗口', textEn: 'A small counter for people on the move, built around ordering ahead.', textZh: '面向赶路顾客的小窗口，以提前点单为主。', size: '10–20 m²', seats: '0–4', cost: '£50k–£70k', staff: '2–3', whereEn: ['Stations', 'Campuses', 'Office blocks'], whereZh: ['车站', '校园', '办公楼'] },
+  { id: 'counter', en: 'In-store counter', zh: '店中柜台', textEn: 'A counter inside an existing shop, using the footfall it already has.', textZh: '在现有店铺里设一个柜台，利用已有客流。', size: '5–10 m²', seats: '—', cost: '£20k–£40k', staff: '1–2', whereEn: ['Corner shops', 'Bookshops', 'Gyms'], whereZh: ['便利店', '书店', '健身房'] },
+];
+const support = [
+  { en: ['Site review', 'Footfall notes and a visit before a site is agreed.'], zh: ['铺位评估', '确定铺位前先看客流记录并实地走访。'], d: 'M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z' },
+  { en: ['Fit-out kit', 'Standard drawings and an equipment list for each format.'], zh: ['装修套件', '每种形态配标准图纸和设备清单。'], d: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6' },
+  { en: ['Training', 'Drinks, hygiene and shift management before opening.'], zh: ['开业培训', '开业前学习饮品制作、卫生和排班管理。'], d: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5' },
+  { en: ['Deliveries', 'A regular delivery slot for ingredients and packaging.'], zh: ['定期配送', '原料和包材按固定时段送到店。'], d: 'M3 7h13v10H3zM16 10h4l1 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
+  { en: ['Store software', 'Till, pre-orders and daily sales figures in one place.'], zh: ['门店系统', '收银、预点单和每日营业数据放在一处。'], d: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2' },
+  { en: ['Opening week', 'A simple launch plan for the first seven days.'], zh: ['开业首周', '开业前七天的简单推广安排。'], d: 'm3 11 18-8-8 18-2-8z' },
+];
+const steps = [
+  { en: ['Enquiry', 'Send the form'], zh: ['提交意向', '填写申请表'] },
+  { en: ['First call', 'Ask and answer questions'], zh: ['初次沟通', '双方提问与解答'] },
+  { en: ['Review', 'Budget and experience'], zh: ['资质评估', '资金与经验'] },
+  { en: ['Site', 'Agree a location'], zh: ['确认铺位', '商定开店地点'] },
+  { en: ['Set-up', 'Fit-out and training'], zh: ['装修培训', '装修并培训员工'] },
+  { en: ['Opening', 'Open the doors'], zh: ['开业', '正式迎客'] },
+];
+const faq = [
+  { q: ['Is this a real brand?', '这是真实品牌吗？'], a: ['No. Mockmug is made up, and this page is a demo of a franchise website. Every figure on it is a sample.', '不是。样板杯是虚构的，本页是招商网站的示例，页面上的数字都是示例值。'] },
+  { q: ['How much would I need?', '大概需要多少投入？'], a: ['It depends on the format. In this demo an in-store counter costs the least and a full café the most. Try the calculator above.', '取决于门店形态。本示例里店中柜台最低，标准店最高，可以用上面的计算器试算。'] },
+  { q: ['Do I need food and drink experience?', '需要餐饮经验吗？'], a: ['It helps. Experience of running a shop or a team counts too, and training covers the drinks.', '有经验更好；管过店铺或团队同样算数，饮品制作会在培训里教。'] },
+  { q: ['Can I open more than one store?', '可以开多家店吗？'], a: ['Yes. Choose how many you have in mind on the application form.', '可以，在申请表里选择计划开店数量即可。'] },
+  { q: ['Do I need to find the site myself?', '铺位要自己找吗？'], a: ['You can suggest one, or ask for a list of places in your region.', '可以自己推荐，也可以索取所在地区的铺位清单。'] },
+  { q: ['What happens to what I type here?', '我在这里填的内容会怎样？'], a: ['Nothing is sent. Form entries are held in your browser for this session so the back-office demo can show them. Use Clear there to remove them.', '不会发送到任何地方。表单内容只在本次浏览会话中存于你的浏览器，供后台演示显示；可以在后台点“清空”删除。'] },
+];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <T as="title" en="Mockmug franchise programme · Demo" zh="样板杯招商 · 示例" />
+    <meta name="description" content="Demo of a franchise website for a fictional drinks brand. 虚构饮品品牌的招商网站示例。" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="topbar" id="topbar">
+      <Banner />
+      <header>
+        <div class="wrap nav">
+          <a class="logo" href="#top" aria-label="Mockmug"><Logo /></a>
+          <ul class="menu" id="menu">
+            {nav.map(([id, en, zh]) => <li><T as="a" href={`#${id}`} en={en!} zh={zh!} /></li>)}
+          </ul>
+          <div class="nav-r">
+            <div class="lang-switch">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+            </div>
+            <T as="a" class="btn" href="#apply" en="Apply" zh="申请加盟" />
+            <button type="button" class="burger" id="burger" aria-expanded="false" aria-label="Menu" data-en-label="Menu" data-zh-label="菜单"><span></span><span></span><span></span></button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main id="top">
+      <section class="hero" aria-roledescription="carousel">
+        <div class="slides">
+          <div class="slide s1 on">
+            <div class="txt">
+              <T class="kicker" en="Franchise programme (sample)" zh="招商计划（示例）" />
+              <T as="h1" en="Run your own Mockmug" zh="开一家样板杯" />
+              <T as="p" en="A made-up tea and coffee chain, used here to show how a franchise site can explain the offer and take applications." zh="一个虚构的茶饮咖啡连锁，用来演示招商网站怎样介绍加盟信息、接收申请。" />
+              <div class="cta">
+                <T as="a" class="btn accent" href="#apply" en="Start an application" zh="开始申请" />
+                <T as="a" class="btn outline" href="#map" en="Browse regions" zh="看看招募地区" />
+              </div>
+            </div>
+            <div class="art"><svg id="dotmap" viewBox="0 0 140 120" role="img" aria-label="Map of a fictional island" data-en-label="Map of a fictional island" data-zh-label="虚构岛屿地图"></svg></div>
+          </div>
+
+          <div class="slide s2">
+            <div class="wrap">
+              <T class="kicker" en="Store formats" zh="门店形态" />
+              <T as="h2" en="Three sizes, one handbook" zh="三种大小，一套手册" />
+              <ul class="price-cards">
+                {formats.map((f) => (
+                  <li><T as="strong" en={f.en} zh={f.zh} /><b>{f.cost}</b><T en="sample investment" zh="示例投资额" /></li>
+                ))}
+              </ul>
+              <T as="a" class="btn accent" href="#calc" en="Try the calculator" zh="试算一下" />
+            </div>
+          </div>
+
+          <div class="slide s3">
+            <div class="art">
+              <svg viewBox="0 0 520 380" aria-hidden="true">
+                <rect x="20" y="40" width="480" height="340" rx="14" fill="#1D342D" />
+                <rect x="20" y="40" width="480" height="70" rx="14" fill="#0F6E63" />
+                <text x="260" y="86" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">mockmug</text>
+                <path d="M20 110h480l-20 36H40z" fill="#F2A93B" />
+                <rect x="52" y="164" width="260" height="200" rx="8" fill="#DCEBE4" />
+                <rect x="52" y="292" width="260" height="72" fill="#8FB7A8" />
+                <g fill="#0F6E63"><rect x="88" y="248" width="34" height="44" rx="5" /><rect x="140" y="260" width="28" height="32" rx="5" /></g>
+                <rect x="232" y="252" width="56" height="40" rx="6" fill="#13241F" />
+                <g stroke="#13241F" stroke-width="3"><path d="M110 164v26M182 164v26M254 164v26" /></g>
+                <g fill="#F2A93B"><circle cx="110" cy="198" r="9" /><circle cx="182" cy="198" r="9" /><circle cx="254" cy="198" r="9" /></g>
+                <rect x="340" y="164" width="128" height="216" rx="8" fill="#DCEBE4" />
+                <path d="M404 164v216" stroke="#1D342D" stroke-width="6" />
+                <g fill="#1D342D"><circle cx="390" cy="272" r="5" /><circle cx="418" cy="272" r="5" /></g>
+              </svg>
+            </div>
+            <div class="txt">
+              <T class="kicker" en="A closer look" zh="看看门店" />
+              <T as="h2" en="Small menu, clear routine" zh="菜单不长，流程清楚" />
+              <T as="p" en="The shop, the drinks and the daily checklist are designed together, so a new team can learn them quickly." zh="门店、饮品和每日检查清单一起设计，新团队学起来快。" />
+              <T as="a" class="btn" href="#why" en="See what you get" zh="了解支持内容" />
+            </div>
+          </div>
+        </div>
+        <div class="hero-ctrl">
+          <button type="button" id="prev" aria-label="Previous slide" data-en-label="Previous slide" data-zh-label="上一张">‹</button>
+          <span id="count">1/3</span>
+          <span class="bar"><i id="bar"></i></span>
+          <button type="button" id="pause" aria-pressed="false" aria-label="Pause slides" data-en-label="Pause slides" data-zh-label="暂停轮播">❚❚</button>
+          <button type="button" id="next" aria-label="Next slide" data-en-label="Next slide" data-zh-label="下一张">›</button>
+        </div>
+      </section>
+
+      <div class="band">
+        <div class="wrap">
+          {stats.map((s) => <div class="it"><b data-count={s.n}>{s.n.toLocaleString('en-GB')}</b><T en={s.en} zh={s.zh} /></div>)}
+          <T class="foot" en="Every number here is a made-up sample value" zh="以上数字全部是虚构的示例值" />
+        </div>
+      </div>
+
+      <section id="why">
+        <div class="wrap">
+          <T class="kicker rv" en="Why us" zh="品牌特点" />
+          <T as="h2" class="rv" en="Made to be easy to run" zh="好上手，好管理" />
+          <T as="p" class="lead rv" en="Five things the sample brand offers its partners." zh="示例品牌提供给加盟者的五项内容。" />
+          <div class="why-grid">
+            {why.map((w, i) => (
+              <div class:list={['tile', 'rv', { feature: i === 0, dark: i === 2 }]}>
+                <span class="n">{`0${i + 1}`}</span>
+                {i === 0 && <svg class="cup" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 36h66v44a26 26 0 0 1-26 26H48a26 26 0 0 1-26-26z" fill="#fff" /><path d="M88 48h6a15 15 0 0 1 0 30h-7" fill="none" stroke="#fff" stroke-width="8" /><circle cx="55" cy="68" r="13" fill="#F2A93B" /><path d="M44 6c-7 9 7 11 0 20M66 6c-7 9 7 11 0 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg>}
+                <div><T as="h3" en={w.en[0]!} zh={w.zh[0]!} /><T as="p" en={w.en[1]!} zh={w.zh[1]!} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="formats" id="formats">
+        <div class="wrap">
+          <T class="kicker rv" en="Formats" zh="门店形态" />
+          <T as="h2" class="rv" en="Pick the size that fits" zh="选一种适合你的" />
+          <div class="tabs" role="group" aria-label="Store formats" data-en-label="Store formats" data-zh-label="门店形态">
+            {formats.map((f, i) => <T as="button" type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'} data-tab={f.id} en={f.en} zh={f.zh} />)}
+          </div>
+          {formats.map((f, i) => (
+            <div class:list={['fmt-panel', { on: i === 0 }]} id={`tab-${f.id}`}>
+              <div class="fmt-art">
+                <svg viewBox="0 0 200 130" aria-hidden="true">
+                  {f.id === 'full' && <><rect x="10" y="20" width="180" height="104" rx="4" fill="#1D342D" /><rect x="10" y="20" width="180" height="24" fill="#0F6E63" /><text x="100" y="37" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">mockmug</text><rect x="22" y="54" width="108" height="70" fill="#DCEBE4" /><rect x="142" y="54" width="36" height="70" fill="#DCEBE4" /><rect x="30" y="96" width="92" height="6" fill="#0F6E63" /><g fill="#F2A93B"><circle cx="48" cy="66" r="4" /><circle cx="76" cy="66" r="4" /><circle cx="104" cy="66" r="4" /></g></>}
+                  {f.id === 'window' && <><rect x="40" y="18" width="120" height="106" rx="4" fill="#1D342D" /><path d="M36 40h128l-8 14H44z" fill="#F2A93B" /><text x="100" y="33" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">mockmug</text><rect x="54" y="62" width="92" height="38" fill="#DCEBE4" /><rect x="46" y="100" width="108" height="8" fill="#0F6E63" /><g fill="#0F6E63"><rect x="70" y="78" width="12" height="22" rx="2" /><rect x="90" y="84" width="10" height="16" rx="2" /></g></>}
+                  {f.id === 'counter' && <><rect x="10" y="26" width="180" height="98" rx="4" fill="#E2E6E3" /><rect x="24" y="48" width="76" height="76" fill="#1D342D" /><rect x="24" y="48" width="76" height="16" fill="#0F6E63" /><text x="62" y="60" text-anchor="middle" fill="#fff" font-weight="800" font-size="9">mockmug</text><rect x="32" y="92" width="60" height="7" fill="#F2A93B" /><g fill="#B9C1BC"><rect x="112" y="52" width="66" height="10" /><rect x="112" y="74" width="66" height="10" /><rect x="112" y="96" width="66" height="10" /></g></>}
+                </svg>
+                <T class="ph" en="Illustration" zh="示意插画" />
+              </div>
+              <div>
+                <T as="h3" en={f.en} zh={f.zh} />
+                <T as="p" en={f.textEn} zh={f.textZh} />
+                <dl class="specs">
+                  <div><T as="dt" en="Size" zh="面积" /><dd>{f.size}</dd></div>
+                  <div><T as="dt" en="Seats" zh="座位" /><dd>{f.seats}</dd></div>
+                  <div><T as="dt" en="Investment" zh="投资" /><dd>{f.cost} <T class="sample" en="sample" zh="示例" /></dd></div>
+                  <div><T as="dt" en="Staff" zh="人员" /><dd>{f.staff}</dd></div>
+                </dl>
+                <div class="where">{f.whereEn.map((w, j) => <T en={w} zh={f.whereZh[j]!} />)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="map-sec" id="map">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <T class="kicker rv" en="Regions" zh="招募地区" />
+              <T as="h2" class="rv" en="Choose a region" zh="选一个地区" />
+              <T as="p" class="lead rv" en="The island and its regions are made up. Select one to see its sample places." zh="岛屿和地区都是虚构的。点选一个地区查看示例名额。" />
+            </div>
+            <div class="legend" id="legend">
+              {[['open', 'Open', '开放招募'], ['limited', 'Limited', '名额有限'], ['full', 'Full', '名额已满']].map(([k, en, zh]) => (
+                <button type="button" data-f={k} aria-pressed="true"><i class={k}></i><T en={en!} zh={zh!} /></button>
+              ))}
+            </div>
+          </div>
+          <div class="map-grid">
+            <div>
+              <div class="tilemap" id="tilemap"></div>
+              <div class="later">
+                <T as="h4" en="Later, overseas (sample)" zh="以后的海外市场（示例）" />
+                <div class="chips"><T en="Country A" zh="国家 A" /><T en="Country B" zh="国家 B" /><T en="Country C" zh="国家 C" /></div>
+              </div>
+            </div>
+            <div class="reg-card" id="regcard" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc" id="calc">
+        <div class="wrap">
+          <T class="kicker" en="Investment calculator" zh="投资测算" />
+          <T as="h2" en="Try some numbers" zh="自己算一算" />
+          <T as="p" class="lead" en="Move the sliders to see a sample month. The assumptions are invented." zh="拖动滑块，查看一个示例月份。所有假设都是虚构的。" />
+          <div class="calc-grid">
+            <div class="ctrl">
+              <div>
+                <T as="p" class="label" en="Store format" zh="门店形态" />
+                <div class="seg" id="cfmt">{formats.map((f, i) => <T as="button" type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'} data-k={f.id} en={f.en} zh={f.zh} />)}</div>
+              </div>
+              <div><label for="cups"><T en="Cups per day" zh="日均出杯量" /><output id="o-cups" for="cups"></output></label><input type="range" id="cups" min="50" max="600" step="10" value="300" /></div>
+              <div><label for="price"><T en="Average price per cup" zh="平均每杯价格" /><output id="o-price" for="price"></output></label><input type="range" id="price" min="2" max="6" step="0.1" value="3" /></div>
+              <div><label for="rent"><T en="Monthly rent" zh="月租金" /><output id="o-rent" for="rent"></output></label><input type="range" id="rent" min="500" max="10000" step="500" value="3000" /></div>
+              <div><label for="inv"><T en="Total investment" zh="总投资" /><output id="o-inv" for="inv"></output></label><input type="range" id="inv" min="10000" max="200000" step="5000" value="100000" /></div>
+            </div>
+            <div class="out">
+              <div class="box"><T en="Monthly revenue" zh="月营业额" /><b id="r-rev">–</b></div>
+              <div class="box"><T en="Monthly costs" zh="月成本" /><b id="r-cost">–</b></div>
+              <div class="box hl"><T en="Payback estimate" zh="预计回本周期" /><b id="r-pay">–</b></div>
+              <div class="bars">
+                <T en="Where the revenue goes" zh="营业额的去向" />
+                <div class="stack" id="stack"></div>
+                <div class="stack-l" id="stackl"></div>
+              </div>
+              <T as="p" class="disc" en="A toy model, not a forecast or a promise. Sample assumptions: 30 trading days, ingredients 30%, service fee 5%, marketing 2%, other costs 5% plus £500, and staff costs set by format." zh="仅为演示用的简化模型，不是预测，也不是承诺。示例假设：每月 30 个营业日，原料 30%、服务费 5%、推广 2%、其他支出 5% 另加 £500，人力成本按门店形态设定。" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="wrap">
+          <T class="kicker rv" en="Support and steps" zh="支持与流程" />
+          <T as="h2" class="rv" en="From first enquiry to opening day" zh="从咨询到开业" />
+          <div class="support">
+            {support.map((s) => (
+              <div class="rv">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={s.d} /></svg>
+                <T as="h3" en={s.en[0]!} zh={s.zh[0]!} />
+                <T as="p" en={s.en[1]!} zh={s.zh[1]!} />
+              </div>
+            ))}
+          </div>
+          <ol class="timeline" id="timeline">
+            {steps.map((s, i) => (
+              <li class="tl"><div class="dot">{i + 1}</div><T as="h3" en={s.en[0]!} zh={s.zh[0]!} /><T as="p" en={s.en[1]!} zh={s.zh[1]!} /></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap faq-grid">
+          <div>
+            <T class="kicker" en="FAQ" zh="常见问题" />
+            <T as="h2" en="Questions people ask" zh="常被问到的问题" />
+            <T as="p" class="lead" en="Or leave your number with the call-back button." zh="也可以点回电按钮留下号码。" />
+            <div class="faq-search"><input id="faqq" type="search" placeholder="Search questions" data-en-ph="Search questions" data-zh-ph="搜索问题" aria-label="Search questions" data-en-label="Search questions" data-zh-label="搜索问题" /></div>
+          </div>
+          <div id="faqlist">
+            {faq.map((f, i) => (
+              <div class:list={['qa', { open: i === 0 }]}>
+                <button type="button" aria-expanded={i === 0 ? 'true' : 'false'}><T en={f.q[0]!} zh={f.q[1]!} /><span class="pm"></span></button>
+                <div class="ans"><div><T as="p" en={f.a[0]!} zh={f.a[1]!} /></div></div>
+              </div>
+            ))}
+            <T as="p" class="nores" id="nores" en="No matching questions. Try another word." zh="没有匹配的问题，换个词试试。" />
+          </div>
+        </div>
+      </section>
+
+      <section class="apply" id="apply">
+        <div class="wrap">
+          <T class="kicker" en="Apply" zh="申请加盟" />
+          <T as="h2" en="Tell us about your plans" zh="说说你的开店计划" />
+          <div class="apply-card">
+            <aside class="apply-side">
+              <div><T as="h3" en="Three short steps" zh="三步完成" /><T as="p" en="Try it with made-up details. Nothing leaves your browser." zh="用随便编的信息试一试，内容不会离开你的浏览器。" /></div>
+              <ol id="sideSteps">
+                <T as="li" class="on" en="About you" zh="个人信息" />
+                <T as="li" en="Your plans" zh="开店计划" />
+                <T as="li" en="Check and submit" zh="确认提交" />
+              </ol>
+              <div class="contact"><T en="Prefer email? (sample address)" zh="也可以发邮件（示例地址）" /><br /><b>franchise@example.com</b></div>
+            </aside>
+            <div class="apply-body">
+              <div class="prog"><i id="progbar"></i></div>
+              <form id="af" method="dialog" novalidate>
+                <div class="stepf on" data-step="1">
+                  <T as="h3" tabindex="-1" en="About you" zh="个人信息" />
+                  <div class="fg">
+                    <div class="f"><label for="a-first"><T en="First name" zh="名" /> <i>*</i></label><input id="a-first" name="first" autocomplete="off" required /><T class="em" en="Required" zh="必填" /></div>
+                    <div class="f"><label for="a-last"><T en="Last name" zh="姓" /> <i>*</i></label><input id="a-last" name="last" autocomplete="off" required /><T class="em" en="Required" zh="必填" /></div>
+                    <div class="f"><label for="a-email"><T en="Email" zh="邮箱" /> <i>*</i></label><input id="a-email" name="email" type="email" autocomplete="off" placeholder="name@example.com" required /><T class="em" en="Enter a valid email" zh="请输入有效邮箱" /></div>
+                    <div class="f"><label for="a-phone"><T en="Phone" zh="电话" /> <i>*</i></label><input id="a-phone" name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000" required /><T class="em" en="Required" zh="必填" /></div>
+                    <fieldset class="f full"><T as="legend" en="Preferred language" zh="偏好语言" />
+                      <div class="radios"><label><input type="radio" name="lang" value="en" checked /> English</label><label><input type="radio" name="lang" value="zh" /> <span lang="zh-CN">中文</span></label></div></fieldset>
+                  </div>
+                </div>
+                <div class="stepf" data-step="2">
+                  <T as="h3" tabindex="-1" en="Your plans" zh="开店计划" />
+                  <div class="fg">
+                    <div class="f"><label for="regionSel"><T en="Region" zh="意向地区" /> <i>*</i></label><select id="regionSel" name="region" required></select><T class="em" en="Choose a region" zh="请选择地区" /></div>
+                    <div class="f"><label for="formatSel"><T en="Format" zh="门店形态" /></label><select id="formatSel" name="format"></select></div>
+                    <div class="f"><label for="a-capital"><T en="Available funds" zh="可用资金" /> <i>*</i></label><select id="a-capital" name="capital" required><T as="option" value="" en="Please select" zh="请选择" /><option>&lt; £25k</option><option>£25k–£75k</option><option>£75k–£200k</option><option>£200k+</option></select><T class="em" en="Choose a range" zh="请选择范围" /></div>
+                    <div class="f"><label for="a-units"><T en="Stores planned" zh="计划开店数" /></label><select id="a-units" name="units"><option>1</option><option>2–3</option><option>4+</option></select></div>
+                    <fieldset class="f full"><T as="legend" en="Do you have a site?" zh="是否已有铺位？" />
+                      <div class="radios"><label><input type="radio" name="site" value="yes" /> <T en="Yes" zh="已有" /></label><label><input type="radio" name="site" value="talks" /> <T en="In talks" zh="洽谈中" /></label><label><input type="radio" name="site" value="no" checked /> <T en="Not yet" zh="暂无" /></label></div></fieldset>
+                    <div class="f full"><label for="a-exp"><T en="Relevant experience (optional)" zh="相关经验（选填）" /></label><textarea id="a-exp" name="exp"></textarea></div>
+                  </div>
+                </div>
+                <div class="stepf" data-step="3">
+                  <T as="h3" tabindex="-1" en="Check and submit" zh="确认提交" />
+                  <dl class="review" id="review"></dl>
+                  <label class="consent" id="c1"><input type="checkbox" id="consent1" /><T en="I agree that these details may be used to answer this enquiry (sample wording; nothing is sent). *" zh="我同意将上述信息用于回复本次咨询（示例条款，不会发送任何内容）。*" /></label>
+                  <label class="consent"><input type="checkbox" id="consent2" /><T en="Send me news about new regions (optional)." zh="接收新开放地区的消息（选填）。" /></label>
+                </div>
+                <div class="actions">
+                  <T as="button" type="button" class="btn outline" id="back" en="← Back" zh="← 上一步" />
+                  <button type="submit" class="btn" id="fwd"><span id="fwd-label">Continue</span></button>
+                </div>
+              </form>
+              <div class="success" id="success">
+                <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg></div>
+                <T as="h3" tabindex="-1" en="That is the whole flow" zh="流程走完了" />
+                <p><T en="Sample reference" zh="示例编号" />: <code id="refno"></code></p>
+                <T as="p" id="kept" en="Nothing was sent. The entry stays in your browser for this session, and the back-office demo can show it." zh="没有发送任何内容。这条记录在本次浏览会话中存于你的浏览器，可以在后台演示中查看。" />
+                <T as="p" id="lost" hidden en="Nothing was sent. Your browser is blocking storage, so the back-office demo cannot show this entry." zh="没有发送任何内容。浏览器禁用了存储，后台演示看不到这条记录。" />
+                <p class="go"><T as="a" class="btn outline" href="/demo/franchise/leads/?lang=en" data-href-en="/demo/franchise/leads/?lang=en" data-href-zh="/demo/franchise/leads/?lang=zh" en="Open the back-office demo" zh="打开后台演示" /></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button type="button" class="sidetab" id="sidetab" aria-label="Call back" data-en-label="Call back" data-zh-label="预约回电"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg><T en="Call back" zh="预约回电" /></button>
+    <div class="drawer-mask" id="mask"></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" inert>
+      <button type="button" class="x" id="dx" aria-label="Close" data-en-label="Close" data-zh-label="关闭">×</button>
+      <T as="h3" id="drawer-title" en="Request a call back" zh="预约回电" />
+      <div class="hot"><T en="Franchise line" zh="招商热线" /><b>+44 20 7946 0000</b><T en="Sample number, not in service" zh="示例号码，无法接通" /></div>
+      <form id="qf" method="dialog" novalidate>
+        <div class="f"><label for="q-name"><T en="Name" zh="姓名" /> <i>*</i></label><input id="q-name" name="name" autocomplete="off" required /><T class="em" en="Required" zh="必填" /></div>
+        <div class="f"><label for="q-phone"><T en="Phone" zh="电话" /> <i>*</i></label><input id="q-phone" name="phone" type="tel" autocomplete="off" placeholder="+44 20 7946 0000" required /><T class="em" en="Required" zh="必填" /></div>
+        <div class="f"><label for="q-city"><T en="City" zh="城市" /></label><input id="q-city" name="city" autocomplete="off" /></div>
+        <label class="consent" id="qc"><input type="checkbox" id="qconsent" /><T en="I agree to be contacted (sample wording). *" zh="我同意被联系（示例条款）。*" /></label>
+        <T as="button" type="submit" class="btn" en="Call me back" zh="请回电给我" />
+        <T as="p" id="qok" en="Done. This is a demo, so nothing was sent and nobody will call." zh="好了。这是演示，没有发送任何内容，也不会有人来电。" />
+      </form>
+    </aside>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div><a class="logo" href="#top" aria-label="Mockmug"><Logo /></a><T as="p" en="A fictional tea and coffee brand, made for this demo." zh="为本示例虚构的茶饮咖啡品牌。" /></div>
+          <div><T as="h4" en="Franchise" zh="加盟" /><ul>{nav.slice(0, 4).map(([id, en, zh]) => <li><T as="a" href={`#${id}`} en={en!} zh={zh!} /></li>)}</ul></div>
+          <div><T as="h4" en="Contact (sample)" zh="联系（示例）" /><ul><li>franchise@example.com</li><li>property@example.com</li></ul></div>
+          <div><T as="h4" en="This demo" zh="关于示例" /><ul>
+            <li><T as="a" href="/demo/franchise/leads/?lang=en" data-href-en="/demo/franchise/leads/?lang=en" data-href-zh="/demo/franchise/leads/?lang=zh" en="Back-office demo" zh="后台演示" /></li>
+            <li><T as="button" type="button" id="cookieLink" en="Cookie banner (sample)" zh="Cookie 弹窗（示例）" /></li>
+          </ul></div>
+        </div>
+        <div class="fbot"><T en="Mockmug is not a real company" zh="样板杯不是一家真实的公司" /><T en="This demo has no server and collects nothing" zh="本示例没有后端，不收集任何数据" /></div>
+      </div>
+    </footer>
+
+    <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-title">
+      <T as="h4" id="ck-title" en="Cookie banner (sample)" zh="Cookie 弹窗（示例）" />
+      <T as="p" en="This demo sets no cookies and loads no analytics. The banner only shows how asking for consent would look." zh="本示例不设置 Cookie，也不加载统计，这里只演示征求同意时的样子。" />
+      <div class="prefs">
+        <label><T en="Essential (always on)" zh="必要（始终开启）" /><input type="checkbox" checked disabled /></label>
+        <label><T en="Analytics" zh="分析" /><input type="checkbox" /></label>
+        <label><T en="Marketing" zh="营销" /><input type="checkbox" /></label>
+      </div>
+      <div class="row">
+        <T as="button" type="button" class="btn" data-ck="all" en="Accept all" zh="全部接受" />
+        <T as="button" type="button" class="btn outline" data-ck="reject" en="Reject" zh="拒绝" />
+        <T as="button" type="button" class="btn outline" data-ck="more" en="Preferences" zh="自定义" />
+      </div>
+    </div>
+
+    <script>
+      import '../../../demo/site.js';
+    </script>
+  </body>
+</html>

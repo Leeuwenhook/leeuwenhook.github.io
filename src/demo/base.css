@@ -1,0 +1,25 @@
+/* 示例页共用。虚构品牌的配色，与本站其他页面的样式无关。 */
+@font-face{font-family:"Noto Sans SC Site";font-weight:400 500;font-style:normal;font-display:swap;src:url("../assets/fonts/noto-sans-sc-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC Site";font-weight:600 900;font-style:normal;font-display:swap;src:url("../assets/fonts/noto-sans-sc-700.woff2") format("woff2")}
+:root{
+  --brand:#0F6E63;--brand-dark:#0A5249;--deep:#13241F;--deep-2:#1D342D;--accent:#F2A93B;--accent-ink:#6E4300;
+  --ink:#1C1F1D;--muted:#5C6460;--line:#E2E6E3;--soft:#F3F5F2;--cream:#ECF4EE;--max:1180px;
+  --font:"Inter Variable",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+:root:lang(zh){--font:"Inter Variable","Noto Sans SC Site","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid #0369A1;outline-offset:3px}
+.demo-banner{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;justify-content:center;text-align:center;background:var(--accent);color:#2E1C00;padding:8px 16px;font-size:13px;font-weight:700;line-height:1.5}
+.demo-banner a{font-weight:600;text-underline-offset:3px}
+.mark{width:30px;height:30px;flex:none}
+.word{font-weight:800;font-size:21px;letter-spacing:-.04em}
+.word-zh{font-size:13px;font-weight:700;opacity:.65}
+.lang-switch{display:flex;background:var(--soft);border-radius:8px;padding:3px}
+.lang-switch button{border:0;background:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}

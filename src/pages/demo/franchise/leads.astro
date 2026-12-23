@@ -1,0 +1,59 @@
+---
+// 线索后台的静态示例：只读当前标签页里的示例数据，没有登录和后端。
+import '@fontsource-variable/inter/wght.css';
+import '../../../demo/base.css';
+import '../../../demo/leads.css';
+import Banner from '../../../components/demo/Banner.astro';
+import Logo from '../../../components/demo/Logo.astro';
+import T from '../../../components/demo/T.astro';
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <T as="title" en="Mockmug back office · Demo" zh="样板杯线索后台 · 示例" />
+    <meta name="description" content="Demo back office for a fictional franchise website. 虚构招商网站的后台示例。" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Banner />
+    <div class="top">
+      <div class="logo"><Logo /><T class="tag" en="Back office" zh="线索后台" /></div>
+      <div class="top-r">
+        <span class="user">manager@example.com</span>
+        <div class="lang-switch">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+      </div>
+    </div>
+    <main class="wrap">
+      <T as="p" class="notice" en="Demo view: there is no sign-in and no server. It only reads sample entries held in this browser tab. In the full version the back office needs a sign-in and the data is kept in SQLite on the server." zh="演示视图：没有登录，也没有后端，只读取当前浏览器标签页里的示例数据。完整开发版本里，后台需要登录，数据存在服务器的 SQLite 中。" />
+      <T as="p" class="notice" id="unsaved" role="alert" hidden en="Your browser would not store this change. It will be lost if you reload or leave this page." zh="浏览器没能保存这次改动，刷新或离开本页后会丢失。" />
+      <T as="h1" en="Enquiries" zh="加盟线索" />
+      <p class="sub"><T en="Applications and call-back requests from the demo site." zh="示例网站收到的申请和回电请求。" /> <T as="a" href="/demo/franchise/?lang=en" data-href-en="/demo/franchise/?lang=en" data-href-zh="/demo/franchise/?lang=zh" en="← Back to the demo site" zh="← 返回示例网站" /></p>
+      <div class="kpis">
+        <div class="kpi"><T en="Total" zh="总数" /><b id="k1">0</b></div>
+        <div class="kpi"><T en="New" zh="待联系" /><b id="k2">0</b></div>
+        <div class="kpi"><T en="Last 7 days" zh="近 7 天" /><b id="k3">0</b></div>
+        <div class="kpi"><T en="Top region" zh="最多的地区" /><b id="k4">—</b></div>
+      </div>
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search name, email, phone, region" data-en-ph="Search name, email, phone, region" data-zh-ph="搜索姓名、邮箱、电话、地区" aria-label="Search" data-en-label="Search" data-zh-label="搜索" />
+        <select id="ft" aria-label="Type" data-en-label="Type" data-zh-label="类型"><T as="option" value="" en="All types" zh="全部类型" /><T as="option" value="application" en="Application" zh="加盟申请" /><T as="option" value="callback" en="Call back" zh="回电请求" /></select>
+        <select id="fs" aria-label="Status" data-en-label="Status" data-zh-label="状态"><T as="option" value="" en="All statuses" zh="全部状态" /><T as="option" value="new" en="New" zh="待联系" /><T as="option" value="contacted" en="Contacted" zh="已联系" /><T as="option" value="qualified" en="Qualified" zh="合适" /><T as="option" value="closed" en="Closed" zh="已结束" /></select>
+        <span class="sp"></span>
+        <T as="button" type="button" class="btn o" id="seed" en="Add sample data" zh="添加示例数据" />
+        <T as="button" type="button" class="btn o" id="clear" en="Clear" zh="清空" />
+        <T as="button" type="button" class="btn" id="csv" en="Export CSV" zh="导出 CSV" />
+      </div>
+      <div class="tbl" tabindex="0"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table><T as="p" class="empty" id="empty" en="Nothing to show. Send the form on the demo site, or add sample data." zh="没有可显示的记录。到示例网站提交表单，或添加示例数据。" /></div>
+      <p class="count" id="count"></p>
+    </main>
+    <script>
+      import '../../../demo/leads.js';
+    </script>
+  </body>
+</html>

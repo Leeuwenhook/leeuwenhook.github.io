@@ -2,7 +2,6 @@
 // 项目配图。card 用在首页卡片（装饰性），full 用在详情页（带说明文字）。
 import type { Lang } from '../data/i18n';
 import type { Project } from '../data/projects';
-import ClientMock from './ClientMock.astro';
 interface Props { project: Project; lang: Lang; full?: boolean }
 const { project, lang, full = false } = Astro.props;
 const originals = [
@@ -16,24 +15,44 @@ const cap = {
     en: 'Three of the ten originals. All are public domain; images from Wikimedia Commons and The Met.',
     zh: '十幅原作中的三幅，均属公有领域，图片来自 Wikimedia Commons 和大都会艺术博物馆。',
   },
-  client: { en: 'A neutral redrawing of the two halves of the system, not a screenshot.', zh: '重新画的中性示意图，表示系统的两个部分，不是截图。' },
 };
+// 示例页的截图，由 scripts/demo-shots.mjs 生成。
+const franchise = [
+  {
+    name: 'franchise-demo',
+    to: `/demo/franchise/?lang=${lang}`,
+    alt: { en: 'Demo franchise site for the made-up brand Mockmug: headline and a map of an invented island', zh: '虚构品牌“样板杯”的招商网站示例：首屏标题和虚构岛屿地图' },
+    cap: { en: 'The public site in the demo. The brand and all data are fictional.', zh: '示例的对外网站。品牌和数据均为虚构。' },
+  },
+  {
+    name: 'franchise-admin',
+    to: `/demo/franchise/leads/?lang=${lang}`,
+    alt: { en: 'Back-office demo listing five sample enquiries', zh: '后台演示：列出五条示例申请' },
+    cap: { en: 'The back-office demo with sample entries.', zh: '后台演示，记录是示例数据。' },
+  },
+];
 const tennisAlt = {
   en: 'Tennis Match home page with the headline “Good tennis is better together” on a dark green court',
   zh: 'Tennis Match 首页，深绿色球场背景上写着“一起打球，会更开心”',
 };
 ---
-{full ? (
+{full && project.card === 'franchise' ? (
+  franchise.map((f) => (
+    <figure class="figure">
+      <a href={f.to}><img src={`/img/${f.name}-${lang}.webp`} srcset={`/img/${f.name}-${lang}-760.webp 760w, /img/${f.name}-${lang}.webp 1440w`} sizes="(max-width: 1040px) 92vw, 976px" width="1440" height="770" alt={f.alt[lang]} /></a>
+      <figcaption>{f.cap[lang]}</figcaption>
+    </figure>
+  ))
+) : full ? (
   <figure class="figure">
     {project.card === 'tennis' && <img src={`/img/tennis-match-${lang}.webp`} srcset={`/img/tennis-match-${lang}-760.webp 760w, /img/tennis-match-${lang}.webp 1440w`} sizes="(max-width: 1040px) 92vw, 976px" width="1440" height="770" alt={tennisAlt[lang]} />}
     {project.card === 'art' && <div class="wall">{originals.map((o) => <img src={o.src} width={o.w} height={o.h} alt={o.t[lang]} />)}</div>}
-    {project.card === 'client' && <ClientMock lang={lang} />}
-    <figcaption>{cap[project.card][lang]}</figcaption>
+    <figcaption>{cap[project.card as 'tennis' | 'art'][lang]}</figcaption>
   </figure>
 ) : (
   <div class="shot">
     {project.card === 'tennis' && <img class="pos-left" src={`/img/tennis-match-${lang}-760.webp`} width="760" height="406" alt="" loading="lazy" />}
     {project.card === 'art' && <img src="/img/great-wave.webp" width="760" height="525" alt="" loading="lazy" />}
-    {project.card === 'client' && <ClientMock lang={lang} decorative />}
+    {project.card === 'franchise' && <img class="pos-left" src={`/img/franchise-demo-${lang}-760.webp`} width="760" height="406" alt="" loading="lazy" />}
   </div>
 )}

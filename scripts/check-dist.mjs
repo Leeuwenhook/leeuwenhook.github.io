@@ -37,29 +37,42 @@ for (const file of files) {
 }
 
 const toFile = (path) => join(dist, path.endsWith('/') ? `${path}index.html` : path);
+// 中文页面和示例页（运行时切换语言）要查缺字，脚本里的中文也要查。
+function checkGlyphs(file, text) {
+  const missing = new Set([...text].filter((ch) => /[　-〿⺀-鿿＀-￯]/u.test(ch) && !glyphs.has(ch)));
+  if (missing.size) fail(file, `字体缺字「${[...missing].join('')}」，请运行 pnpm fonts`);
+}
+for (const file of files) if (file.endsWith('.js')) checkGlyphs(file, readFileSync(file, 'utf8'));
+for (const file of files) if (/sitemap[^/]*\.xml$/.test(file) && readFileSync(file, 'utf8').includes('/demo/')) fail(file, '示例页不进 sitemap');
+
 for (const [file, text] of html) {
   const self = `/${relative(dist, file)}`.replace(/index\.html$/, '');
-  if (/<meta\b[^>]*\bnoindex\b/i.test(text)) fail(file, '页面禁止收录');
-  const canonical = self === '/404.html' ? '/' : self;
-  if (!text.includes(`rel="canonical" href="${SITE_URL}${canonical}"`)) fail(file, 'canonical 地址错误');
-  const english = canonical.replace(/^\/zh\//, '/');
-  for (const [code, path] of [['en', english], ['zh-Hans', `/zh${english}`], ['x-default', english]]) {
-    if (!text.includes(`hreflang="${code}" href="${SITE_URL}${path}"`)) fail(file, `hreflang ${code} 地址错误`);
+  // /demo/ 下的示例页是唯一的例外：必须 noindex，不要求 canonical 和 hreflang。其他检查照常。
+  const demo = self.startsWith('/demo/');
+  if (demo) {
+    if (!text.includes('name="robots" content="noindex')) fail(file, '缺少 noindex');
+  } else {
+    if (/<meta\b[^>]*\bnoindex\b/i.test(text)) fail(file, '页面禁止收录');
+    const canonical = self === '/404.html' ? '/' : self;
+    if (!text.includes(`rel="canonical" href="${SITE_URL}${canonical}"`)) fail(file, 'canonical 地址错误');
+    const english = canonical.replace(/^\/zh\//, '/');
+    for (const [code, path] of [['en', english], ['zh-Hans', `/zh${english}`], ['x-default', english]]) {
+      if (!text.includes(`hreflang="${code}" href="${SITE_URL}${path}"`)) fail(file, `hreflang ${code} 地址错误`);
+    }
   }
+  if (/<style[\s>]|\sstyle="|<script(?![^>]*\ssrc=)[^>]*>|\son[a-z]+="/.test(text)) fail(file, '有内联样式或脚本');
   for (const [, value] of text.matchAll(/<(?:script|img|source|iframe)\b[^>]*?\s(?:src|srcset)="([^"]+)"/g)) if (/^(https?:)?\/\//.test(value)) fail(file, `外部资源 ${value}`);
   for (const [, value] of text.matchAll(/<link rel="(?:stylesheet|icon|preload)"[^>]*href="(https?:[^"]+)"/g)) fail(file, `外部资源 ${value}`);
   for (const [, value] of text.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (RESUME.test(value.split(/[?#]/)[0])) fail(file, `链接指向简历或 PDF ${value}`);
     if (/^(https?:|mailto:|data:)/.test(value)) continue;
-    const [path, hash] = value.split('#');
+    const [address, hash] = value.split('#');
+    const path = address.split('?')[0];
     const target = path ? toFile(path) : file;
     if (!existsSync(target)) fail(file, `链接失效 ${value}`);
     else if (hash && !(html.get(target) ?? '').includes(`id="${hash}"`)) fail(file, `锚点不存在 ${value}（${self}）`);
   }
-  if (text.includes('<html lang="zh')) {
-    const missing = new Set([...text].filter((ch) => /[　-〿⺀-鿿＀-￯]/u.test(ch) && !glyphs.has(ch)));
-    if (missing.size) fail(file, `字体缺字「${[...missing].join('')}」，请运行 pnpm fonts`);
-  }
+  if (demo || text.includes('<html lang="zh')) checkGlyphs(file, text);
 }
 
 if (errors.length) {

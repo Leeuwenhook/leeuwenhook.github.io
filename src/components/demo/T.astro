@@ -1,0 +1,6 @@
+---
+// 示例页的双语文字：默认输出英文，脚本按当前语言替换 data-en / data-zh。
+interface Props { en: string; zh: string; as?: string; [key: string]: unknown }
+const { en, zh, as: Tag = 'span', ...rest } = Astro.props;
+---
+<Tag data-en={en} data-zh={zh} {...rest}>{en}</Tag>

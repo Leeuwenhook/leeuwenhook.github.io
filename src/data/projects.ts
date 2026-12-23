@@ -1,4 +1,4 @@
-// 三个精选项目的文案。每条事实都来自对应仓库的文档或线上页面；客户项目已匿名。
+// 三个精选项目的文案。每条事实都来自对应仓库的文档或线上页面；招商网站是概念方案，品牌用虚构名称。
 import type { L } from './i18n';
 
 export interface ArchRow {
@@ -12,18 +12,19 @@ export interface Project {
   slug: string;
   title: L;
   summary: L;
-  card: 'tennis' | 'art' | 'client';
+  card: 'tennis' | 'art' | 'franchise';
   role: L;
   period: L;
-  status: L;
+  status?: L;
   stack: string[];
   links: { label: L; url: L }[];
-  noLinks?: L;
   problem: L[];
   did: L[];
   arch: ArchRow[];
   decisions: { title: L; body: L }[];
-  now: L[];
+  /** 示例里能看到的和只在完整开发版本里的部分 */
+  scope?: { title: L; groups: { label: L; text: L }[]; note: L };
+  now?: L[];
 }
 
 const same = (text: string): L => ({ en: text, zh: text });
@@ -233,28 +234,29 @@ export const projects: Project[] = [
   },
   {
     slug: 'franchise-site',
-    title: { en: 'Franchise Site for a Drinks Chain', zh: '连锁饮品品牌招商官网' },
-    card: 'client',
+    title: { en: 'Franchise Site Concept for a Drinks Chain', zh: '连锁饮品品牌招商网站方案' },
+    card: 'franchise',
     summary: {
-      en: 'A client project, anonymised. A bilingual site that explains the franchise offer and takes applications, with a back office for handling them.',
-      zh: '客户项目，已匿名。双语网站，介绍加盟信息、接收申请，并配有处理申请的后台。',
+      en: 'A concept: a bilingual franchise site designed for a drinks chain. It explains the offer and takes applications, with a back office for handling them.',
+      zh: '概念方案：为连锁饮品品牌设计的双语招商网站，介绍加盟信息、接收申请，并配有处理申请的后台。',
     },
     role: { en: 'Design and development', zh: '设计与开发' },
     period: { en: 'Nov 2026', zh: '2026年11月' },
-    status: { en: 'Built and tested, not launched', zh: '已开发并测试，未上线' },
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Hono', 'SQLite', 'Caddy'],
-    links: [],
-    noLinks: { en: 'Not public', zh: '不公开' },
+    links: [
+      { label: { en: 'Open the demo', zh: '打开示例' }, url: { en: '/demo/franchise/?lang=en', zh: '/demo/franchise/?lang=zh' } },
+      { label: { en: 'Back-office demo', zh: '后台演示' }, url: { en: '/demo/franchise/leads/?lang=en', zh: '/demo/franchise/leads/?lang=zh' } },
+    ],
     problem: [
       {
-        en: 'A drinks chain wanted a site where potential franchisees could read about the offer and apply, in English or Chinese. Applications contain personal details, so the team also needed a safe place to review, follow up and delete them.',
-        zh: '一家连锁饮品品牌需要一个招商网站，让有意加盟的人用中文或英文了解情况并提交申请。申请里有个人信息，所以团队还需要一个稳妥的地方来查看、跟进和删除。',
+        en: 'A drinks chain that takes on franchisees needs a site where people can read about the offer and apply, in English or Chinese. Applications contain personal details, so the team also needs a safe place to review, follow up and delete them.',
+        zh: '连锁饮品品牌招商时，需要一个网站让有意加盟的人用中文或英文了解情况并提交申请。申请里有个人信息，所以团队还需要一个稳妥的地方来查看、跟进和删除。',
       },
     ],
     did: [
       {
-        en: 'Built the public site: a three-step application form, a short call-back form, an interactive region map and an FAQ.',
-        zh: '开发了对外网站：三步申请表、简短的回电表单、可点选的地区地图和常见问题。',
+        en: 'Built the public site: a hero carousel, store formats, an interactive region map, an investment calculator, an FAQ, a three-step application form and a short call-back form.',
+        zh: '开发了对外网站：首屏轮播、门店形态、可点选的地区地图、投资测算器、常见问题、三步申请表和简短的回电表单。',
       },
       {
         en: 'Built the back office: search, filters, status, notes, CSV export, a change log and deletion on request.',
@@ -317,27 +319,40 @@ export const projects: Project[] = [
       {
         title: { en: 'Move from serverless to one server', zh: '从无服务器架构迁到单台服务器' },
         body: {
-          en: 'The first version was built for Cloudflare Workers and D1. I moved it to Node.js and SQLite so that development and production run the same stack. The API did not change, and the original end-to-end checks still passed. Backups are now our own job.',
-          zh: '第一版为 Cloudflare Workers 和 D1 开发。后来我把它迁到 Node.js 和 SQLite，让开发与生产环境保持一致。接口没有变，原有的端到端测试全部通过。代价是备份要自己负责。',
+          en: 'The first version was built for Cloudflare Workers and D1. I moved it to Node.js and SQLite so that local development and the server run the same stack. The API did not change, and the original end-to-end checks still passed. The cost is that backups have to be handled on the server itself.',
+          zh: '第一版为 Cloudflare Workers 和 D1 开发。后来我把它迁到 Node.js 和 SQLite，让本地开发和服务器用同一套技术。接口没有变，原有的端到端测试全部通过。代价是备份要在服务器上自己处理。',
         },
       },
       {
         title: { en: 'Leave gaps instead of sample figures', zh: '宁可留空，不放示例数字' },
         body: {
-          en: 'Unconfirmed figures, partner stories and contact details are hidden until the client approves them. The site looks emptier before launch, but no placeholder can be mistaken for a fact.',
-          zh: '未经确认的数字、加盟故事和联系方式一律隐藏，等客户确认后再显示。上线前页面会空一些，但不会有人把示例当成事实。',
+          en: 'In the full version, unverified figures, partner stories and contact details are not shown; a section appears only once its content is filled in. Pages look emptier, but no placeholder can be mistaken for a fact. The demo fills in made-up figures to show the layout, and says so on the page.',
+          zh: '完整开发版本里，没有核实过的数字、加盟故事和联系方式一律不显示，内容填好后对应板块才出现。页面会空一些，但不会有人把占位内容当成事实。这里的示例为了展示版式填了虚构数字，并在页面上标明。',
         },
       },
     ],
-    now: [
-      {
-        en: 'The site is built and its automated tests pass. It has not been launched: approved content and the production deployment are still outstanding.',
-        zh: '网站已开发完成，自动化测试通过。目前没有上线，还差客户确认的内容和正式部署。',
+    scope: {
+      title: { en: 'The demo and the full version', zh: '示例和完整版本' },
+      groups: [
+        {
+          label: { en: 'You can try in the demo', zh: '示例里能操作' },
+          text: {
+            en: 'The carousel, store formats, region map, investment calculator, FAQ, three-step application and call-back drawer; in the back office, search, filters, sorting, status changes and CSV export.',
+            zh: '首屏轮播、门店形态、地区地图、投资测算器、常见问题、三步申请表和回电抽屉；后台的搜索、筛选、排序、改状态和 CSV 导出。',
+          },
+        },
+        {
+          label: { en: 'Only in the full version', zh: '只在完整开发版本里' },
+          text: {
+            en: 'The Node.js API and SQLite storage, back-office sign-in, content editing, notes, change log and deletion on request, cookie consent with analytics, backup and clean-up jobs, and the automated tests.',
+            zh: 'Node.js 接口和 SQLite 存储、后台登录、内容编辑、备注、操作记录和按要求删除、Cookie 同意与访问统计、备份和清理任务、自动化测试。',
+          },
+        },
+      ],
+      note: {
+        en: 'The demo is static, with no server, and nothing you enter is sent. Its brand, regions and figures are all made up. The architecture and decisions below describe the full version.',
+        zh: '示例是静态页面，没有后端，填的内容不会发送。品牌、地区和数字全部虚构。下面的架构和取舍说的是完整开发版本。',
       },
-      {
-        en: 'The brand is not named here, and the picture above is redrawn rather than a screenshot.',
-        zh: '这里不写品牌名称，上面的配图是重新画的示意图，不是截图。',
-      },
-    ],
+    },
   },
 ];
