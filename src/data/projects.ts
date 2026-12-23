@@ -17,7 +17,7 @@ export interface Project {
   period: L;
   status: L;
   stack: string[];
-  links: { label: L; url: string }[];
+  links: { label: L; url: L }[];
   noLinks?: L;
   problem: L[];
   did: L[];
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     period: { en: 'Sep 2026 - Present', zh: '2026年9月 - 至今' },
     status: { en: 'Website live, iOS in development', zh: '网站已上线，iOS 开发中' },
     stack: ['TypeScript', 'React', 'PostgreSQL', 'Stripe', 'Expo', 'Vercel'],
-    links: [{ label: same('tennismatch.space'), url: 'https://www.tennismatch.space/' }],
+    links: [{ label: same('tennismatch.space'), url: same('https://www.tennismatch.space/') }],
     problem: [
       {
         en: 'Setting up a game of tennis takes a lot of messages: who is free, what level they play, which court, and who pays. Two people who have never met also have to swap contact details before they know whether a game will happen.',
@@ -143,16 +143,16 @@ export const projects: Project[] = [
     title: { en: 'Awesome Classical Art Remixes', zh: '名画二创美术馆' },
     card: 'art',
     summary: {
-      en: 'An open-source, bilingual gallery of remixes of famous paintings, most of them made with AI. Every entry names its creator and links to the source.',
-      zh: '收录名画二创的开源双语网站，以 AI 作品为主。每件作品都写明作者，并链接到原帖。',
+      en: 'An open-source, bilingual gallery of contemporary remixes inspired by public-domain art, most of them made with AI. Every work is credited, linked to its original post, and open to correction.',
+      zh: '收录受公版名画启发的当代二创的开源双语网站，以 AI 作品为主。每件作品都写明作者、链接到原帖，并随时接受更正。',
     },
     role: { en: 'Design, development, curation', zh: '设计、开发、选品' },
     period: { en: 'Dec 2026 - Present', zh: '2026年12月 - 至今' },
     status: { en: 'Live, open source', zh: '已上线，开源' },
-    stack: ['Astro', 'YAML', 'Zod', 'sharp', 'GitHub Actions', 'GitHub Pages'],
+    stack: ['Astro', 'YAML', 'Zod', 'sharp', 'GitHub Actions', 'Vercel'],
     links: [
-      { label: { en: 'Visit the gallery', zh: '打开网站' }, url: 'https://leeuwenhook.github.io/awesome-classical-art-remixes/' },
-      { label: { en: 'Source on GitHub', zh: 'GitHub 源码' }, url: 'https://github.com/Leeuwenhook/awesome-classical-art-remixes' },
+      { label: { en: 'Visit the gallery', zh: '打开网站' }, url: { en: 'https://remixmuseum.vercel.app/en/', zh: 'https://remixmuseum.vercel.app/zh/' } },
+      { label: { en: 'Source on GitHub', zh: 'GitHub 源码' }, url: same('https://github.com/Leeuwenhook/awesome-classical-art-remixes') },
     ],
     problem: [
       {
@@ -174,8 +174,8 @@ export const projects: Project[] = [
         zh: '在 GitHub 上设了投稿和下架表单，网站里可以直接打开。',
       },
       {
-        en: 'Automated the checks: data is validated and tested before every deployment.',
-        zh: '检查全部自动化：每次部署前都会校验数据并运行测试。',
+        en: 'Automated the checks: GitHub Actions validates the data, runs the tests and builds the site on every pull request.',
+        zh: '检查全部自动化：每个 PR 都由 GitHub Actions 校验数据、运行测试并构建网站。',
       },
     ],
     arch: [
@@ -198,7 +198,7 @@ export const projects: Project[] = [
       },
       {
         label: { en: 'Hosting', zh: '托管' },
-        nodes: [{ name: same('GitHub Pages'), note: { en: 'Static files, no server', zh: '静态文件，没有服务器' } }],
+        nodes: [{ name: same('Vercel'), note: { en: 'Static files, no server', zh: '静态文件，没有服务器' } }],
       },
     ],
     decisions: [
@@ -226,8 +226,8 @@ export const projects: Project[] = [
     ],
     now: [
       {
-        en: 'The gallery is live with 203 remixes of 9 paintings (checked on 10 December 2026). New works are still being added.',
-        zh: '网站已上线，收录 9 幅名画的 203 件二创（2026年12月10日核对），仍在继续增加。',
+        en: 'The gallery is live with nearly 300 remixes (checked on 22 December 2026), and new works are collected automatically every day. Its 10 halls cover Mona Lisa, The Creation of Adam, Girl with a Pearl Earring, The Great Wave off Kanagawa, The Starry Night, The Scream, The Kiss, American Gothic, A Sunday on La Grande Jatte and Woman with a Parasol.',
+        zh: '网站已上线，馆藏近 300 件二创（2026年12月22日核对），每天自动收录新作品。现有 10 座展厅：蒙娜丽莎、创造亚当、戴珍珠耳环的少女、神奈川冲浪里、星月夜、呐喊、吻、美国哥特式、大碗岛的星期天下午、撑阳伞的女人。',
       },
     ],
   },

@@ -28,7 +28,7 @@ const next = projects[(index + 1) % projects.length]!;
         <div><dt>{ui.status[lang]}</dt><dd>{p.status[lang]}</dd></div>
         <div>
           <dt>{ui.links[lang]}</dt>
-          <dd>{p.links.length ? p.links.map((l) => <a href={l.url}>{l.label[lang]} <Arrow /></a>) : p.noLinks?.[lang]}</dd>
+          <dd>{p.links.length ? p.links.map((l) => <a href={l.url[lang]}>{l.label[lang]} <Arrow /></a>) : p.noLinks?.[lang]}</dd>
         </div>
       </dl>
     </header>
