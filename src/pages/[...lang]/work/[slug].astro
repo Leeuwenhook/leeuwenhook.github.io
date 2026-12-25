@@ -35,6 +35,29 @@ const next = projects[(index + 1) % projects.length]!;
 
     <Shot project={p} lang={lang} full />
 
+    {p.versions && (
+      <section class="prose wide" id="versions">
+        <h2>{p.versions.title[lang]}</h2>
+        <p class="versions-note">{p.versions.note[lang]}</p>
+        <ul class="versions">
+          {p.versions.items.map((v) => (
+            <li id={`v-${v.id}`}>
+              <a href={`/demo/silk/${v.id}/?lang=${lang}`} tabindex="-1" aria-hidden="true"><img src={`/img/silk-${v.id}.webp`} width="960" height="600" alt="" loading="lazy" /></a>
+              <div class="vbody">
+                <h3>{v.name[lang]}{v.chosen && <span class="chosen">{lang === 'en' ? 'Chosen' : '选中'}</span>}</h3>
+                <p class="tool">{lang === 'en' ? 'Made with ' : '生成工具：'}{v.tool}</p>
+                <p>{v.body[lang]}</p>
+                <p class="open">
+                  <a href={`/demo/silk/${v.id}/?lang=${lang}`}>{lang === 'en' ? 'Open the demo' : '打开演示'} <Arrow /><span class="sr">: {v.name[lang]}</span></a>
+                  <a href={`/demo/silk/${v.id}/${v.id === 'lovable' || v.id === 'base44' ? 'studio' : 'design'}/?lang=${lang}`}>{lang === 'en' ? 'Design studio' : '定制工作台'} <Arrow /><span class="sr">: {v.name[lang]}</span></a>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {p.scope && (
       <section class="prose">
         <h2>{p.scope.title[lang]}</h2>

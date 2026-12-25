@@ -12,7 +12,9 @@
     "preview": "astro preview",
     "fonts": "node scripts/fonts.mjs",
     "og": "node scripts/og.mjs",
-    "shots": "node scripts/demo-shots.mjs"
+    "shots": "node scripts/demo-shots.mjs",
+    "shots:silk": "node scripts/silk-shots.mjs",
+    "silk": "node scripts/silk/build.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

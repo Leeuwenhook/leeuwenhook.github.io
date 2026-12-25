@@ -1,0 +1,49 @@
+---
+// 真丝方巾六版设计演示的页面外壳：每个页面一个静态文件，刷新和直接打开都正常。
+// 页面内容由 public/demo/silk/<版本>/app.js 画出来（scripts/silk/build.mjs 生成）。
+// 这里只放 noindex 和顶部说明条；说明条默认英文，从中文案例页进来时换成中文。
+import routes from '../../../../data/silk-routes.json';
+
+export const getStaticPaths = () =>
+  Object.entries(routes).flatMap(([version, pages]) =>
+    pages.map((page) => ({ params: { version, path: page.path || undefined }, props: { title: page.title } })),
+  );
+
+const { version } = Astro.params;
+const { title } = Astro.props;
+const back = `/work/silk-scarf-designs/#v-${version}`;
+// 公开站没有响应头可设，所以策略也写进页面：没有 connect-src，页面发不出任何请求，选中的图片传不出去。
+// 开发服务器要连 WebSocket 热更新，只在构建产物里加。
+const csp = "default-src 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'";
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{`${title} · Design demo`}</title>
+    <meta name="description" content="A design demo of a silk scarf shop. Not a live shop: nothing can be ordered." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href={`/demo/silk/${version}/app.css`} />
+  </head>
+  <body>
+    <div class="silk-bar" role="note">
+      <span data-zh="设计演示，不是在营业的商店，不能下单">Design demo, not a live shop. Nothing can be ordered.</span>
+      <a href={back} data-href-zh={`/zh${back}`} data-zh="← 返回案例页">← Back to the case study</a>
+    </div>
+    <div class="silk-note" role="status" hidden>
+      <span data-zh="这只是设计演示，这个页面或功能没有做进来。">This is a design demo, so that page or feature is not included.</span>
+    </div>
+    <div id="root" class={version === 'gemini' ? 'min-h-screen flex flex-col' : undefined}></div>
+    <noscript><p>This design demo needs JavaScript.</p></noscript>
+    <script type="module" src={`/demo/silk/${version}/app.js`} is:inline></script>
+  </body>
+</html>
+<style is:global>
+  .silk-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;padding:7px 14px;background:#ffdd66;color:#1f1700;font:600 12.5px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;letter-spacing:0;text-transform:none}
+  .silk-bar a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .silk-note{position:fixed;left:50%;bottom:16px;z-index:100;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:8px;background:#1f1700;color:#fff;font:500 13px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center}
+  .silk-note[hidden]{display:none}
+</style>

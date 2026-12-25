@@ -36,7 +36,7 @@ const tennisAlt = {
   zh: 'Tennis Match 首页，深绿色球场背景上写着“一起打球，会更开心”',
 };
 ---
-{full && project.card === 'franchise' ? (
+{full && project.card === 'silk' ? null : full && project.card === 'franchise' ? (
   franchise.map((f) => (
     <figure class="figure">
       <a href={f.to}><img src={`/img/${f.name}-${lang}.webp`} srcset={`/img/${f.name}-${lang}-760.webp 760w, /img/${f.name}-${lang}.webp 1440w`} sizes="(max-width: 1040px) 92vw, 976px" width="1440" height="770" alt={f.alt[lang]} /></a>
@@ -54,5 +54,6 @@ const tennisAlt = {
     {project.card === 'tennis' && <img class="pos-left" src={`/img/tennis-match-${lang}-760.webp`} width="760" height="406" alt="" loading="lazy" />}
     {project.card === 'art' && <img src="/img/great-wave.webp" width="760" height="525" alt="" loading="lazy" />}
     {project.card === 'franchise' && <img class="pos-left" src={`/img/franchise-demo-${lang}-760.webp`} width="760" height="406" alt="" loading="lazy" />}
+    {project.card === 'silk' && <img src="/img/silk-a.webp" width="960" height="600" alt="" loading="lazy" />}
   </div>
 )}

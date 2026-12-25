@@ -75,6 +75,37 @@ for (const [file, text] of html) {
   if (demo || text.includes('<html lang="zh')) checkGlyphs(file, text);
 }
 
+// 真丝方巾的六版演示（/demo/silk/）：纯静态展示，不能向任何外部地址发请求，不留联系方式。
+const SILK = ['a', 'b', 'c', 'gemini', 'lovable', 'base44'];
+// 打包后的框架里只有这几种不会发请求的地址：XML 命名空间、React 报错说明链接、路由库的占位源。
+const INERT_URL = /^(http:\/\/www\.w3\.org\/|https:\/\/react\.dev\/errors\/|http:\/\/origin\.invalid(\/|$))/;
+const SILK_FORBIDDEN = [
+  [/url\(\s*["']?\/\/|@import\s+(?:url\()?["']?(?:https?:)?\/\/|\s(?:src|href|action)="\/\/|["'`]\/\/[\w-]+(?:\.[\w-]+)+[/"'`?:]/, '协议相对地址'],
+  [/\b(?:sendBeacon|WebSocket|EventSource|XMLHttpRequest)\b|(?<![.\w#$])fetch\s*\(\s*["'`]|(?:window|globalThis|self)\.fetch\b/, '发请求的接口'],
+  [/(?:mailto|tel):[\w+]/, '联系方式链接'],
+  [/\+\d{1,3}[\s().-]+\d(?:[\s().-]*\d){7,}/, '电话号码'],
+  // 公司信息的具体内容在 .private-terms 里；这里再挡一层常见写法，词表缺失时也能拦住。
+  [/registered (?:office|in England)|company (?:number|no\.)|trading name of/i, '公司登记信息'],
+];
+for (const v of SILK) {
+  const base = join(dist, 'demo/silk', v);
+  for (const name of ['index.html', 'app.js', 'app.css']) if (!existsSync(join(base, name))) fail(join(base, name), '演示缺文件，请运行 pnpm silk');
+}
+for (const file of files) {
+  const rel = relative(dist, file);
+  if (!rel.startsWith('demo/silk/') || !/\.(html|css|js|svg|json|txt)$/.test(rel)) continue;
+  const text = readFileSync(file, 'utf8');
+  for (const [address] of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi)) if (!address.endsWith('@example.com')) fail(file, '演示里有邮箱地址');
+  if (rel.endsWith('.txt')) continue; // 许可声明里有各项目的网址，页面不会读取它。
+  if (rel.endsWith('.html')) {
+    if (!text.includes('name="robots" content="noindex')) fail(file, '缺少 noindex');
+    const csp = text.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1] ?? '';
+    if (!/^default-src (?:'|&#39;)none/.test(csp) || /connect-src/.test(csp)) fail(file, '缺少禁止对外请求的 CSP');
+  }
+  for (const [url] of text.matchAll(/(?:https?|wss?):\/\/[^"'` )<>\\]*/g)) if (!INERT_URL.test(url)) fail(file, `演示里有外部地址 ${url}`);
+  for (const [re, what] of SILK_FORBIDDEN) if (re.test(text)) fail(file, `演示里有${what}`);
+}
+
 if (errors.length) {
   console.error(`自查发现 ${errors.length} 个问题：\n${errors.join('\n')}`);
   process.exit(1);

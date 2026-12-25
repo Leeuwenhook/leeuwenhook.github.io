@@ -1,4 +1,5 @@
-// 三个精选项目的文案。每条事实都来自对应仓库的文档或线上页面；招商网站是概念方案，品牌用虚构名称。
+// 四个精选项目的文案。每条事实都来自对应仓库的文档或线上页面；招商网站是概念方案，品牌用虚构名称。
+// 真丝方巾网店还没有营业：不写客户、销量、测试结果，也不写公司信息。
 import type { L } from './i18n';
 
 export interface ArchRow {
@@ -12,12 +13,14 @@ export interface Project {
   slug: string;
   title: L;
   summary: L;
-  card: 'tennis' | 'art' | 'franchise';
+  card: 'tennis' | 'art' | 'franchise' | 'silk';
   role: L;
   period: L;
   status?: L;
   stack: string[];
   links: { label: L; url: L }[];
+  /** 可逐个打开的设计版本。截图在 public/img/silk-<id>.webp，演示在 /demo/silk/<id>/。 */
+  versions?: { title: L; items: { id: string; name: L; tool: string; body: L; chosen?: boolean }[]; note: L };
   problem: L[];
   did: L[];
   arch: ArchRow[];
@@ -354,5 +357,155 @@ export const projects: Project[] = [
         zh: '示例是静态页面，没有后端，填的内容不会发送。品牌、地区和数字全部虚构。下面的架构和取舍说的是完整开发版本。',
       },
     },
+  },
+  {
+    slug: 'silk-scarf-designs',
+    title: { en: 'Six Designs for a Silk Scarf Shop', zh: '真丝方巾网店的六版设计' },
+    card: 'silk',
+    summary: {
+      en: 'The same shop for printed silk squares, designed six times with four AI tools. I chose one direction, and all six can be clicked through here. The shop is not open yet.',
+      zh: '同一家印花真丝方巾网店，用四种 AI 工具做了六版设计。我选定了其中一版，六版都可以在这里点开操作。网店还没有营业。',
+    },
+    role: { en: 'Requirements and final choice; designs made with AI tools', zh: '提需求、做选择；设计稿由 AI 工具生成' },
+    period: { en: 'Dec 2026', zh: '2026年12月' },
+    stack: ['React', 'TypeScript', 'Next.js', 'TanStack', 'Tailwind CSS'],
+    links: [
+      { label: { en: 'Open the chosen design', zh: '打开选中的版本' }, url: { en: '/demo/silk/a/?lang=en', zh: '/demo/silk/a/?lang=zh' } },
+      { label: { en: 'See all six', zh: '查看六版' }, url: { en: '#versions', zh: '#versions' } },
+    ],
+    versions: {
+      title: { en: 'The six designs', zh: '六版设计' },
+      items: [
+        {
+          id: 'a',
+          name: { en: 'A · The Gallery', zh: 'A · 展厅' },
+          tool: 'Claude Sonnet 5.6',
+          chosen: true,
+          body: {
+            en: 'A small art gallery. Centred, with a lot of space and serif type; scarves hang framed like pictures. In the studio your artwork stays on the wall while you make one group of choices at a time.',
+            zh: '像一间小美术馆：居中版式、大量留白、衬线字体，方巾像画一样装裱上墙。工作台里作品一直挂在上方，下面一次只做一组选择。',
+          },
+        },
+        {
+          id: 'b',
+          name: { en: 'B · The Job Ticket', zh: 'B · 工单' },
+          tool: 'Claude Sonnet 5.6',
+          body: {
+            en: 'Tools and prices first. The home page takes an upload or checks a price straight away, then shows the quantity price ladder and spec tables. Hard borders, monospace labels, navigation down the side.',
+            zh: '先给工具和价格。首页一上来就能传图或查价，接着是数量阶梯价和规格表。硬边框、等宽字体标签，导航在左侧竖栏。',
+          },
+        },
+        {
+          id: 'c',
+          name: { en: 'C · The Wardrobe', zh: 'C · 衣橱' },
+          tool: 'Claude Sonnet 5.6',
+          body: {
+            en: 'A fashion magazine. Full-width colour blocks, four ways to wear a square and shopping by colour. It started with a poster typeface; I had it changed to a serif.',
+            zh: '像时尚杂志：通栏色块、一条方巾的四种戴法、按颜色选购。标题原来用海报体，后来按我的要求换成了衬线体。',
+          },
+        },
+        {
+          id: 'gemini',
+          name: { en: 'Gemini', zh: 'Gemini 版' },
+          tool: 'Gemini 4 Neon',
+          body: {
+            en: 'A printed lookbook. Warm paper, deep green and madder red, a split opening page and mounted product pictures. The studio is four numbered cards beside the preview.',
+            zh: '像一本印刷画册：暖纸色底、深绿配茜草红，首屏左文右图，商品图带装裱留白。工作台是预览旁的四张编号卡片。',
+          },
+        },
+        {
+          id: 'lovable',
+          name: { en: 'Lovable', zh: 'Lovable 版' },
+          tool: 'Lovable',
+          body: {
+            en: 'Light and editorial. A large serif headline next to tilted, overlapping scarves on peach, with patterns drawn as vector art and a basket that slides in.',
+            zh: '轻快的编辑风：大号衬线标题，旁边是蜜桃色底上倾斜叠放的方巾；花型是矢量图，购物篮从侧面滑出。',
+          },
+        },
+        {
+          id: 'base44',
+          name: { en: 'Base44', zh: 'Base44 版' },
+          tool: 'Base44',
+          body: {
+            en: 'A quiet catalogue. Narrow serif headings, small monospace labels and dashed rules on a stone grey ground, with shop filters in a side column.',
+            zh: '克制的目录风：窄衬线标题、小号等宽标签和虚线分隔，石灰色底，商店的筛选放在侧栏。',
+          },
+        },
+      ],
+      note: {
+        en: 'All scarf patterns and “worn” pictures are placeholders, not photographs of real products, and the prices are drafts. The shop is not open and nothing can be ordered. In the demos your picture stays in your browser. Fen & Tern Silk, the shop name you see in them, is made up.',
+        zh: '所有花型和佩戴照都是占位图，不是实物照片，价格也只是草稿。网店还没有营业，不能下单。演示里你选的图片只留在自己的浏览器里。演示中的店名 Fen & Tern Silk 是虚构的。',
+      },
+    },
+    problem: [
+      {
+        en: 'The shop sells printed silk squares in two ways: ready-made designs, and a customer’s own artwork printed to order. The second needs a design studio where people see their picture on the square and watch the price change with size, silk, hem, printed sides and quantity.',
+        zh: '这家店卖印花真丝方巾，分两种：现成的花型，和用客户自己的图案来图定制。定制需要一个工作台，让人看到自己的图印在方巾上的样子，价格随尺寸、面料、卷边、单双面和数量实时变化。',
+      },
+      {
+        en: 'There were no samples or product photographs yet, so the look had to be chosen from working pages filled with placeholder artwork.',
+        zh: '当时还没有样品和实物照片，只能用填了占位图的可操作页面来选视觉方向。',
+      },
+    ],
+    did: [
+      {
+        en: 'Had six designs made for the same shop: three with Claude Sonnet 5.6 and one each with Gemini 4 Neon, Lovable and Base44.',
+        zh: '让 AI 工具为同一家店做了六版设计：Claude Sonnet 5.6 做三版，Gemini 4 Neon、Lovable、Base44 各一版。',
+      },
+      {
+        en: 'Compared them and chose A, the gallery, then had B’s upload-and-price-check block added to its home page.',
+        zh: '比较之后选了 A（展厅），再把 B 版首页的上传查价模块加进 A 的首页。',
+      },
+      {
+        en: 'Turned all six into static demos for this page. Server code, company details and requests to other sites are taken out; the artwork preview and price calculation still run in the browser.',
+        zh: '把六版都改成可以放在本页的静态演示：去掉服务器代码、公司信息和对外请求，图片预览和价格计算仍在浏览器里运行。',
+      },
+    ],
+    arch: [
+      {
+        label: { en: 'Sources', zh: '来源' },
+        nodes: [
+          { name: { en: 'A, B and C', zh: 'A、B、C' }, note: { en: 'Three layouts over one Next.js shop', zh: '同一套 Next.js 网店上的三种版面' } },
+          { name: same('Gemini'), note: { en: 'A redesign of the same Next.js shop', zh: '同一套 Next.js 网店的改版' } },
+          { name: same('Lovable · Base44'), note: { en: 'Exported front ends', zh: '导出的纯前端代码' } },
+        ],
+        link: { en: 'compiled again, with stand-ins for the server', zh: '用浏览器里的替身换掉服务器部分，重新编译' },
+      },
+      {
+        label: { en: 'Demo build', zh: '演示构建' },
+        nodes: [
+          { name: { en: 'Pages and styles', zh: '页面与样式' }, note: { en: 'Taken from each design', zh: '沿用各版原件' } },
+          { name: { en: 'Stand-ins', zh: '替身' }, note: { en: 'Fixed catalogue, pictures read locally, no checkout', zh: '固定商品数据、图片只在本地读取、没有结账' } },
+        ],
+        link: { en: 'static files', zh: '静态文件' },
+      },
+      {
+        label: { en: 'This site', zh: '本站' },
+        nodes: [{ name: { en: 'One folder per design', zh: '每版一个目录' }, note: { en: 'No server, no database, not indexed', zh: '没有服务器和数据库，不被搜索引擎收录' } }],
+      },
+    ],
+    decisions: [
+      {
+        title: { en: 'Change the layout, keep the workings', zh: '只换版面，不换功能' },
+        body: {
+          en: 'A, B and C share the product data, price rules, upload and live preview, so the comparison is about layout and tone. The other side of that: pages outside the four compared ones looked the same in all three.',
+          zh: 'A、B、C 三版共用商品数据、价格规则、上传和实时预览，比较的是版式和气质。代价是对比页面之外的其他页面三版一样。',
+        },
+      },
+      {
+        title: { en: 'One design, plus one block from another', zh: '选一版，再借另一版的一块' },
+        body: {
+          en: 'The shop uses design A with B’s upload-and-price-check block under the opening section. The demo of A here is the version that was compared, before that block was added.',
+          zh: '网店最后用 A 版设计，首屏下面加上 B 版的上传查价模块。这里的 A 版演示是当时用来比较的版本，还没有加那一块。',
+        },
+      },
+      {
+        title: { en: 'Demos that cannot take an order', zh: '演示版下不了单' },
+        body: {
+          en: 'Each demo is a set of static files. There is no database or upload endpoint, a chosen picture is never sent, and checkout is either left out or says it is a preview. Accounts, saved designs and admin pages from the original are not included.',
+          zh: '每版演示都只是静态文件：没有数据库和上传接口，选的图片不会发送，结账要么去掉、要么说明只是预览。原版的账号、保存设计和后台页面都没有带进来。',
+        },
+      },
+    ],
   },
 ];

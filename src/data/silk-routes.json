@@ -1,0 +1,350 @@
+{
+ "a": [
+  {
+   "path": "",
+   "title": "Design A, The Gallery"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Design A, The Gallery"
+  },
+  {
+   "path": "shop/glasshouse",
+   "title": "Glasshouse · Design A, The Gallery"
+  },
+  {
+   "path": "shop/ginkgo-night",
+   "title": "Ginkgo Night · Design A, The Gallery"
+  },
+  {
+   "path": "shop/meridian",
+   "title": "Meridian · Design A, The Gallery"
+  },
+  {
+   "path": "shop/parquet",
+   "title": "Parquet · Design A, The Gallery"
+  },
+  {
+   "path": "shop/low-tide",
+   "title": "Low Tide · Design A, The Gallery"
+  },
+  {
+   "path": "shop/cut-paper",
+   "title": "Cut Paper · Design A, The Gallery"
+  },
+  {
+   "path": "shop/river-bend",
+   "title": "River Bend · Design A, The Gallery"
+  },
+  {
+   "path": "shop/terrace",
+   "title": "Terrace · Design A, The Gallery"
+  },
+  {
+   "path": "shop/night-buses",
+   "title": "Night Buses · Design A, The Gallery"
+  },
+  {
+   "path": "shop/cloud-scroll",
+   "title": "Cloud Scroll · Design A, The Gallery"
+  },
+  {
+   "path": "shop/plum-blossom",
+   "title": "Plum Blossom · Design A, The Gallery"
+  },
+  {
+   "path": "shop/lotus-pool",
+   "title": "Lotus Pool · Design A, The Gallery"
+  },
+  {
+   "path": "shop/silk-swatch-pack",
+   "title": "Silk swatch pack · Design A, The Gallery"
+  },
+  {
+   "path": "design",
+   "title": "Design studio · Design A, The Gallery"
+  }
+ ],
+ "b": [
+  {
+   "path": "",
+   "title": "Design B, The Job Ticket"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/glasshouse",
+   "title": "Glasshouse · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/ginkgo-night",
+   "title": "Ginkgo Night · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/meridian",
+   "title": "Meridian · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/parquet",
+   "title": "Parquet · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/low-tide",
+   "title": "Low Tide · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/cut-paper",
+   "title": "Cut Paper · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/river-bend",
+   "title": "River Bend · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/terrace",
+   "title": "Terrace · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/night-buses",
+   "title": "Night Buses · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/cloud-scroll",
+   "title": "Cloud Scroll · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/plum-blossom",
+   "title": "Plum Blossom · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/lotus-pool",
+   "title": "Lotus Pool · Design B, The Job Ticket"
+  },
+  {
+   "path": "shop/silk-swatch-pack",
+   "title": "Silk swatch pack · Design B, The Job Ticket"
+  },
+  {
+   "path": "design",
+   "title": "Design studio · Design B, The Job Ticket"
+  }
+ ],
+ "c": [
+  {
+   "path": "",
+   "title": "Design C, The Wardrobe"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/glasshouse",
+   "title": "Glasshouse · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/ginkgo-night",
+   "title": "Ginkgo Night · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/meridian",
+   "title": "Meridian · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/parquet",
+   "title": "Parquet · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/low-tide",
+   "title": "Low Tide · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/cut-paper",
+   "title": "Cut Paper · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/river-bend",
+   "title": "River Bend · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/terrace",
+   "title": "Terrace · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/night-buses",
+   "title": "Night Buses · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/cloud-scroll",
+   "title": "Cloud Scroll · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/plum-blossom",
+   "title": "Plum Blossom · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/lotus-pool",
+   "title": "Lotus Pool · Design C, The Wardrobe"
+  },
+  {
+   "path": "shop/silk-swatch-pack",
+   "title": "Silk swatch pack · Design C, The Wardrobe"
+  },
+  {
+   "path": "design",
+   "title": "Design studio · Design C, The Wardrobe"
+  }
+ ],
+ "gemini": [
+  {
+   "path": "",
+   "title": "Gemini version"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Gemini version"
+  },
+  {
+   "path": "shop/glasshouse",
+   "title": "Glasshouse · Gemini version"
+  },
+  {
+   "path": "shop/ginkgo-night",
+   "title": "Ginkgo Night · Gemini version"
+  },
+  {
+   "path": "shop/meridian",
+   "title": "Meridian · Gemini version"
+  },
+  {
+   "path": "shop/parquet",
+   "title": "Parquet · Gemini version"
+  },
+  {
+   "path": "shop/low-tide",
+   "title": "Low Tide · Gemini version"
+  },
+  {
+   "path": "shop/cut-paper",
+   "title": "Cut Paper · Gemini version"
+  },
+  {
+   "path": "shop/river-bend",
+   "title": "River Bend · Gemini version"
+  },
+  {
+   "path": "shop/terrace",
+   "title": "Terrace · Gemini version"
+  },
+  {
+   "path": "shop/night-buses",
+   "title": "Night Buses · Gemini version"
+  },
+  {
+   "path": "shop/cloud-scroll",
+   "title": "Cloud Scroll · Gemini version"
+  },
+  {
+   "path": "shop/plum-blossom",
+   "title": "Plum Blossom · Gemini version"
+  },
+  {
+   "path": "shop/lotus-pool",
+   "title": "Lotus Pool · Gemini version"
+  },
+  {
+   "path": "shop/silk-swatch-pack",
+   "title": "Silk swatch pack · Gemini version"
+  },
+  {
+   "path": "design",
+   "title": "Design studio · Gemini version"
+  }
+ ],
+ "lovable": [
+  {
+   "path": "",
+   "title": "Lovable version"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Lovable version"
+  },
+  {
+   "path": "product/glasshouse",
+   "title": "Glasshouse · Lovable version"
+  },
+  {
+   "path": "product/ginkgo-night",
+   "title": "Ginkgo Night · Lovable version"
+  },
+  {
+   "path": "product/meridian",
+   "title": "Meridian · Lovable version"
+  },
+  {
+   "path": "product/parquet",
+   "title": "Parquet · Lovable version"
+  },
+  {
+   "path": "product/low-tide",
+   "title": "Low Tide · Lovable version"
+  },
+  {
+   "path": "product/cut-paper",
+   "title": "Cut Paper · Lovable version"
+  },
+  {
+   "path": "product/river-bend",
+   "title": "River Bend · Lovable version"
+  },
+  {
+   "path": "studio",
+   "title": "Design studio · Lovable version"
+  }
+ ],
+ "base44": [
+  {
+   "path": "",
+   "title": "Base44 version"
+  },
+  {
+   "path": "shop",
+   "title": "Shop · Base44 version"
+  },
+  {
+   "path": "scarf/glasshouse",
+   "title": "Glasshouse · Base44 version"
+  },
+  {
+   "path": "scarf/ginkgo-night",
+   "title": "Ginkgo Night · Base44 version"
+  },
+  {
+   "path": "scarf/meridian",
+   "title": "Meridian · Base44 version"
+  },
+  {
+   "path": "scarf/parquet",
+   "title": "Parquet · Base44 version"
+  },
+  {
+   "path": "scarf/low-tide",
+   "title": "Low Tide · Base44 version"
+  },
+  {
+   "path": "scarf/cut-paper",
+   "title": "Cut Paper · Base44 version"
+  },
+  {
+   "path": "scarf/river-bend",
+   "title": "River Bend · Base44 version"
+  },
+  {
+   "path": "studio",
+   "title": "Design studio · Base44 version"
+  }
+ ]
+}
